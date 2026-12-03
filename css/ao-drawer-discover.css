@@ -1,0 +1,42 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+
+/* ao: details drawer layout — title first, distinct sections */
+#story .sx-root{display:block}
+#story .sx-head{margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid #334155}
+#story .sx-head h2{font-size:1.32rem;line-height:1.25;margin:2px 0 4px;color:#f8fafc;font-weight:800;overflow-wrap:anywhere}
+#story .sx-head .name-lemma{margin:0 0 4px}
+#story .sx-meta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:.72rem;margin:4px 0 0}
+#story .sx-meta > *{margin:0 !important;font-size:.72rem !important}
+#story .sx-meta .tag{padding:2px 8px;border-radius:999px}
+#story .sx-summary{margin:0 0 12px;font-size:.9rem;line-height:1.45;color:#e2e8f0;background:#0f172a;border-left:3px solid #fbbf24;border-radius:6px;padding:8px 10px}
+#story details.sx{margin:0 0 10px;border:1px solid #334155;border-radius:10px;background:rgba(15,23,42,.55)}
+#story details.sx > summary{list-style:none;cursor:pointer;padding:9px 12px;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:8px;border-radius:10px}
+#story details.sx > summary::-webkit-details-marker{display:none}
+#story details.sx > summary::after{content:"▸";margin-left:auto;color:#94a3b8;transition:transform .15s}
+#story details.sx[open] > summary::after{transform:rotate(90deg)}
+#story details.sx[open] > summary{border-bottom:1px solid #334155;border-radius:10px 10px 0 0}
+#story details.sx > .sx-body{padding:8px 12px 10px}
+#story details.sx .story-sec{margin:0 0 8px;padding:0 0 8px;border-bottom:1px dashed #263244}
+#story details.sx .story-sec:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+#story details.sx .story-sec h3{font-size:.82rem;color:#cbd5e1;margin:2px 0 4px}
+#story details.sx-location > summary{color:#7dd3fc}
+#story details.sx-story > summary{color:#fbbf24}
+#story details.sx-history > summary{color:#f0abfc}
+#story details.sx-evidence > summary{color:#fca5a5}
+#story details.sx-media > summary{color:#86efac}
+#story details.sx-webcam > summary{color:#67e8f9}
+#story details.sx-sources > summary{color:#c4b5fd}
+#story details.sx-cta > summary{color:#fdba74}
+#story .nh-ety{margin:0 0 8px}
+#story .nh-ety .nh-form{font-size:1.05rem;color:#f5f3ff}
+#story .nh-timeline{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px solid #a21caf}
+#story .nh-timeline li{margin:0 0 6px;font-size:.83rem;line-height:1.35}
+#story .nh-timeline .nh-date{font-weight:700;color:#f0abfc}
+#story .nh-timeline .nh-power{font-weight:700;color:#e2e8f0}
+/* ao: Discover — whole window scrolls; each open category scrolls on its own and hands off at its edges */
+#discover-sheet{overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#discover-sheet .discover-path-list{flex:0 0 auto !important;overflow:visible !important;max-height:none !important;min-height:auto !important}
+#discover-sheet .discover-sheet-actions{position:sticky;bottom:-14px;background:#0b1220;padding:6px 0 2px;z-index:2}
+#discover-sheet .discover-cat.is-open .discover-cat-body{max-height:min(48vh,48dvh,360px) !important;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto !important;touch-action:pan-y !important}
+#discover-sheet .discover-cat-toggle{min-height:44px;height:auto}
+#discover-sheet .discover-path-btn{flex:0 0 auto;height:auto}

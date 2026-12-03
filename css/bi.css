@@ -1,0 +1,248 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+
+/* build 20261001-bn: study tools, tabs, theme, tap targets */
+#bi-nav{position:absolute;top:116px;left:12px;right:auto;z-index:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px;margin:0;pointer-events:auto;max-width:calc(100% - 24px)}
+#site-search{z-index:3}
+#bi-nav::-webkit-scrollbar{display:none}
+.bi-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid #334155;background:rgba(15,23,42,.88);color:#e2e8f0;font-weight:700;font-size:.82rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.bi-tab[aria-pressed="true"],.bi-tab.bi-on{background:#0369a1;border-color:#38bdf8;color:#fff}
+.bi-tab .bi-ic{font-size:1rem;line-height:1}
+.bi-tab[hidden]{display:none}
+#bi-sheet{position:fixed;z-index:1250;display:flex;flex-direction:column;background:var(--panel,#1e293b);color:var(--text,#f1f5f9);border:1px solid #334155;box-shadow:0 12px 40px rgba(0,0,0,.5);left:0;right:0;bottom:0;top:0}
+#bi-sheet[hidden]{display:none}
+@media (min-width:900px){#bi-sheet{left:12px;right:auto;top:150px;bottom:12px;width:420px;border-radius:14px}}
+.bi-sheet-head{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-bottom:1px solid #334155}
+.bi-sheet-head h2{flex:1;margin:0;font-size:1.1rem}
+.bi-sheet-body{flex:1;overflow:auto;padding:12px 16px 24px;font-size:.92rem;line-height:1.45}
+.bi-btn{appearance:none;min-height:44px;min-width:44px;padding:0 14px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-weight:600;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bi-btn:hover{background:#334155}.bi-btn:disabled{opacity:.45;cursor:default}
+.bi-btn.bi-primary{background:#0369a1;border-color:#0284c7;color:#fff}
+.bi-btn.bi-small{min-height:44px;font-size:.78rem}
+.bi-btn[aria-pressed="true"]{outline:2px solid #38bdf8}
+.bi-chip{appearance:none;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#bae6fd;font-size:.84rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin:3px 4px 3px 0}
+.bi-chip:hover{border-color:#38bdf8}
+.bi-link{appearance:none;background:none;border:0;color:#7dd3fc;font-weight:700;font-size:inherit;cursor:pointer;padding:10px 0;min-height:44px;text-align:left;text-decoration:underline}
+.bi-row{display:flex;align-items:center;gap:8px;margin:8px 0}.bi-wrap{flex-wrap:wrap}
+.bi-refs{display:flex;flex-wrap:wrap;align-items:center}
+.bi-list{margin:6px 0 10px;padding-left:1.1rem}.bi-list li{margin:2px 0}
+.bi-notes{list-style:none;padding:0}.bi-notes li{border-bottom:1px solid #334155;padding:6px 0}.bi-notes p{margin:4px 0;white-space:pre-wrap}
+.bi-h{font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;margin:16px 0 4px}
+.bi-lead{font-size:1rem;margin:0 0 10px}
+.bi-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.bi-card{border:1px solid #334155;border-radius:12px;padding:10px 12px;background:rgba(15,23,42,.6)}.bi-card h3{margin:0 0 4px;font-size:.95rem}.bi-card p{margin:0 0 8px}
+.bi-file{position:relative;overflow:hidden}.bi-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.bi-era{border-top:1px solid #334155;padding:8px 0}.bi-era h3{margin:4px 0;font-size:.95rem}.bi-era.bi-off{opacity:.6}
+.bi-era summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:#cbd5e1}
+.bi-erachk,.bi-daychk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;font-size:.84rem;cursor:pointer}
+.bi-erachk input,.bi-daychk input{width:20px;height:20px}
+.bi-plan{border-top:1px solid #334155;padding:10px 0}.bi-plan h3{margin:0 0 2px}
+.bi-prog{height:8px;border-radius:99px;background:#334155;overflow:hidden;margin:6px 0 2px}.bi-prog span{display:block;height:100%;background:#22c55e}
+.bi-days{padding-left:0;list-style:none}.bi-days li{display:flex;flex-wrap:wrap;align-items:center;gap:2px;border-bottom:1px dashed #263244;padding:2px 0}
+.bi-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.bi-credits a{color:inherit}
+#bi-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);z-index:10100;background:#0f172a;color:#f8fafc;border:1px solid #38bdf8;border-radius:12px;padding:10px 14px;font-size:.88rem;max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:all .25s;word-break:break-word}
+#bi-toast.on{opacity:1;transform:translate(-50%,0)}
+#bi-note-dlg{position:fixed;inset:0;z-index:10080;background:rgba(2,6,23,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.bi-note-card{background:var(--panel,#1e293b);color:var(--text,#f1f5f9);border:1px solid #334155;border-radius:14px;padding:14px;width:min(480px,100%)}
+.bi-note-card h3{margin:0 0 8px;font-size:1rem}
+.bi-note-card textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:inherit;padding:8px}
+/* site card */
+.bi-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.bi-card-note{border-left:3px solid #a78bfa;background:rgba(167,139,250,.08);border-radius:6px;padding:6px 10px;margin:0 0 10px}.bi-card-note p{margin:4px 0 0;white-space:pre-wrap}
+.bi-near ul{margin:4px 0;padding-left:1rem}
+/* search */
+.bi-search-more{background:#0f172a;border:1px solid #334155;border-radius:12px;margin-top:4px;padding:4px;max-height:40vh;overflow:auto;position:relative;z-index:5}
+.bi-search-more[hidden]{display:none}
+.bi-sr{display:flex;width:100%;align-items:center;gap:6px;min-height:44px;text-align:left;background:none;border:0;border-radius:8px;color:#e2e8f0;font-size:.9rem;padding:4px 10px;cursor:pointer}
+.bi-sr:hover,.bi-sr:focus{background:#1e293b}
+.bi-sr-h{margin:4px 10px;font-size:.72rem;text-transform:uppercase;color:#94a3b8}
+/* reader additions */
+#bi-vt{flex:0 0 auto;max-height:46%;overflow:auto;border-top:1px solid #334155;padding:6px 12px 10px;background:rgba(15,23,42,.6)}
+#bi-vt[hidden]{display:none}
+.bi-vt-head{display:flex;align-items:center;justify-content:space-between}
+.bi-vt-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.bi-vt-h{margin:6px 0 2px;font-size:.78rem;text-transform:uppercase;color:#94a3b8;letter-spacing:.04em}
+.bi-sw{width:44px;padding:0;border-radius:50%}
+.bi-sw-yellow{background:#facc15 !important}.bi-sw-green{background:#4ade80 !important}.bi-sw-blue{background:#60a5fa !important}.bi-sw-pink{background:#f472b6 !important}
+.rd-v.bi-hl-yellow{background:rgba(250,204,21,.28)}.rd-v.bi-hl-green{background:rgba(74,222,128,.25)}.rd-v.bi-hl-blue{background:rgba(96,165,250,.28)}.rd-v.bi-hl-pink{background:rgba(244,114,182,.28)}
+.rd-v{cursor:pointer;border-radius:3px}
+.rd-v.bi-sel{outline:2px dashed #38bdf8;outline-offset:1px}
+.bi-nmark{color:#a78bfa;font-size:.8em;margin:0 2px}
+.bi-vpin{appearance:none;border:0;background:none;cursor:pointer;min-width:44px;min-height:44px;margin:-14px -10px;padding:0;font-size:.85em;vertical-align:middle;line-height:1}
+.bi-strongs-on .bi-w{border-bottom:1px dotted #7dd3fc;cursor:pointer}
+.bi-strongs-on .bi-w:hover{background:rgba(125,211,252,.18)}
+.bi-places{margin:0 0 6px;display:flex;flex-wrap:nowrap;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.bi-places[hidden]{display:none!important}.bi-places .bi-chip{flex:0 0 auto}
+.bi-audio a{display:inline-flex;align-items:center;min-height:44px;color:#7dd3fc}
+.bi-credit{font-size:.74rem;color:#94a3b8;margin:8px 0 0}
+.bi-lemma{font-size:1.25rem;margin:2px 0 6px}.bi-lemma [lang="he"]{font-size:1.6rem}
+/* era filter + hints */
+#era-filter.bi-flash{outline:3px solid #fbbf24;outline-offset:2px;transition:outline-color 1s}
+#map.hh-pulse.hh-pulse-big{z-index:auto !important;animation:none !important;box-shadow:inset 0 0 0 4px #38bdf8 !important}
+/* tap targets (44px) for main controls */
+#btn-app-help,#btn-layers-tray{min-width:44px;min-height:44px}
+#btn-discover,#btn-mission,#btn-directions{min-height:44px}
+#helpful-hints .hh-actions button,#onboarding-tip button,.welcome-actions button,.story-close,.bulk-toggle-btn{min-height:44px;min-width:44px}
+.layer-info-btn{min-width:44px;min-height:44px}
+.findspot-btn{min-height:44px}
+#site-search-results li{min-height:44px;display:flex;align-items:center}
+/* ---------- light theme ---------- */
+html.bi-light{--bg:#f1f5f9;--panel:#ffffff;--text:#0f172a;--muted:#475569;color-scheme:light}
+html.bi-light body{background:#f1f5f9;color:#0f172a}
+html.bi-light #story,html.bi-light #reader,html.bi-light #bi-sheet,html.bi-light #layers-tray,html.bi-light #discover-sheet,html.bi-light .welcome-card,html.bi-light #onboarding-tip,html.bi-light #helpful-hints .hh-card,html.bi-light .bi-note-card,html.bi-light #mission-sheet,html.bi-light #directions-sheet{background:#ffffff !important;color:#0f172a !important;border-color:#cbd5e1 !important}
+html.bi-light #story *:not(.tag):not(.gr-badge):not(a):not(button):not(code),html.bi-light #reader *:not(a):not(button):not(.wj):not(.wj *),html.bi-light #bi-sheet *:not(a):not(button):not(.bi-chip):not(.bi-chip *),html.bi-light #layers-tray *:not(button):not(.chip-dot),html.bi-light .welcome-card *:not(button),html.bi-light #onboarding-tip *:not(button),html.bi-light #helpful-hints .hh-card *:not(button),html.bi-light #discover-sheet *:not(button){color:#0f172a;border-color:#cbd5e1}
+html.bi-light #story .muted,html.bi-light #reader .muted,html.bi-light #bi-sheet .muted,html.bi-light .bi-h,html.bi-light .bi-vt-h,html.bi-light .bi-credit,html.bi-light .rd-credit{color:#475569 !important}
+html.bi-light #story details.sx,html.bi-light #story .sx-summary,html.bi-light .bi-card,html.bi-light #bi-vt,html.bi-light .bi-search-more,html.bi-light .story-sec{background:#f8fafc !important}
+html.bi-light #story a,html.bi-light #reader a,html.bi-light #bi-sheet a,html.bi-light .bi-link{color:#0369a1 !important}
+html.bi-light .bi-btn,html.bi-light #helpful-hints .hh-actions button,html.bi-light #onboarding-tip button,html.bi-light .bi-tab,html.bi-light #reader .rd-btn,html.bi-light #reader .rd-vers button{background:#e2e8f0;color:#0f172a;border-color:#94a3b8}
+html.bi-light .bi-btn.bi-primary,html.bi-light .bi-tab[aria-pressed="true"],html.bi-light .bi-tab.bi-on,html.bi-light #helpful-hints .hh-actions button.primary{background:#0369a1;color:#fff;border-color:#0369a1}
+html.bi-light .bi-chip{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
+html.bi-light .bi-sr{color:#0f172a}html.bi-light .bi-sr:hover{background:#e2e8f0}
+html.bi-light #site-search-input{background:#ffffff;color:#0f172a;border-color:#94a3b8}
+html.bi-light #site-search-results{background:#ffffff;color:#0f172a}
+html.bi-light #reader .wj{color:#b91c1c}
+html.bi-light #toast,html.bi-light #bi-toast{background:#ffffff;color:#0f172a}
+html.bi-light .rd-v.bi-hl-yellow{background:rgba(250,204,21,.45)}
+
+/* ===== DigIntoScripture app shell (build bi) — App Storyboard review 2026-11-01 ===== */
+/* palette tokens (review: dark / light) */
+html{--dis-bg:#0E1420;--dis-surf:#172133;--dis-surf2:#22304A;--dis-line:#2E3D5A;--dis-text:#F1F4F9;--dis-muted:#A9B4C6;--dis-link:#8FB8FF;--dis-primary:#5B9BFF;--dis-on-primary:#0B1220;--dis-gold:#E8B04A;--dis-on-gold:#1A1206;--dis-red:#FF8A80;--dis-strong:#4CC38A;--dis-mixed:#E8B04A;--dis-weak:#A9B4C6;--dis-contested:#F07AA8;--dis-tab-h:72px;--dis-rail-w:72px;--dis-side-w:400px;--dis-side-top:176px}
+html.bi-light{--dis-bg:#F7F4EC;--dis-surf:#FFFFFF;--dis-surf2:#EFE9DC;--dis-line:#DDD5C4;--dis-text:#1B2230;--dis-muted:#545E6F;--dis-link:#1D4ED8;--dis-primary:#1D4ED8;--dis-on-primary:#FFFFFF;--dis-red:#B42318;--dis-strong:#1E7A4C;--dis-mixed:#8A5A00;--dis-weak:#545E6F;--dis-contested:#B0306A}
+html.bi-light[data-x]{color-scheme:light}
+/* (2) Discover label: dark text on gold */
+html.dis-f-discoverLabel #btn-discover,html.dis-f-discoverLabel #btn-discover *{color:#1A1206 !important;text-shadow:none !important}
+/* old controls replaced by the shell */
+html.dis-shell #bi-nav,html.dis-shell #discover-top,html.dis-shell .discover-top-hint,html.dis-shell #btn-app-help{display:none !important}
+/* ---------- shared shell pieces ---------- */
+#dis-rail,#dis-tabs,#dis-side,#dis-fab,#dis-chips{display:none}
+.dis-chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--dis-line);background:var(--dis-surf);color:var(--dis-text);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.dis-chip[aria-pressed="true"]{background:var(--dis-surf2);border-color:var(--dis-primary)}
+.dis-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+#dis-chips{gap:8px;z-index:3}
+/* (5) tap targets: pins get a 44px hit area; verse links and small links become 44px buttons */
+.leaflet-marker-icon.dig-pin::after,.leaflet-marker-icon:not(.marker-cluster)::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+#story-body .verses-lsb a,#story-body a.ref-read{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin:3px 4px 3px 0;border-radius:12px;border:1px solid var(--dis-line);background:var(--dis-surf2);color:var(--dis-link) !important;font-weight:650;text-decoration:none}
+#story-body a[href*="blueletterbible"],#story-body .strongs-link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.story-close{min-width:44px !important;min-height:44px !important}
+#btn-mission,#btn-directions,.welcome-actions button,#btn-app-help,#btn-layers-tray{min-height:44px !important}
+#btn-app-help,#btn-layers-tray{min-width:44px !important}
+/* (1) welcome card: buttons always visible (no scroll fold) */
+#app-welcome .welcome-card{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box}
+#app-welcome .welcome-actions{position:sticky;bottom:-1px;z-index:2;background:inherit;padding:8px 0 2px;margin-bottom:0}
+/* site card actions (Read / Directions / Note) */
+.bi-card-actions{display:block}
+.bi-card-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.bi-card-main .bi-btn{min-height:48px}
+.bi-card-more{display:flex;flex-wrap:wrap;gap:6px}
+.bi-more-links{display:grid;gap:0;margin:0 0 8px;border-top:1px solid var(--dis-line)}
+.bi-more-item{appearance:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 4px;border:0;border-bottom:1px solid var(--dis-line);background:none;color:inherit;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+/* ---------- (6) type scale: 16px body on phones, 15px on desktop, nothing under 12px ---------- */
+html.dis-f-typeScale.dis-mob body,html.dis-f-typeScale.dis-mob #story-body,html.dis-f-typeScale.dis-mob .bi-sheet-body{font-size:16px}
+html.dis-f-typeScale.dis-desk body,html.dis-f-typeScale.dis-desk #story-body,html.dis-f-typeScale.dis-desk .bi-sheet-body{font-size:15px}
+html.dis-f-typeScale #story-body p,html.dis-f-typeScale #story-body li,html.dis-f-typeScale #story-body dd{font-size:inherit;line-height:1.5}
+html.dis-f-typeScale .leaflet-control-attribution,html.dis-f-typeScale .leaflet-control-attribution a{font-size:12px !important}
+/* ================= PHONE ================= */
+html.dis-mob.dis-f-bottomTabs #dis-tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:var(--dis-tab-h);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--dis-surf);border-top:1px solid var(--dis-line);z-index:1180;box-sizing:content-box}
+#dis-tabs button{appearance:none;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;font:650 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--dis-muted);cursor:pointer}
+#dis-tabs button[aria-current="page"]{color:var(--dis-text)}#dis-tabs button[aria-current="page"] svg{color:var(--dis-primary)}
+#dis-tabs .dis-disc{position:relative}
+#dis-tabs .dis-fish{width:60px;height:60px;border-radius:30px;background:var(--dis-gold);color:var(--dis-on-gold);display:grid;place-items:center;margin-top:-28px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:4px solid var(--dis-surf);box-sizing:border-box}
+#dis-tabs .dis-disc span:last-child{color:var(--dis-text)}
+html.dis-mob.dis-f-chips #dis-chips{display:flex;position:absolute;top:62px;left:12px;right:12px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+html.dis-mob #dis-chips::-webkit-scrollbar{display:none}
+html.dis-mob #btn-layers-tray{top:10px !important}
+html.dis-mob.dis-f-bottomTabs #story{bottom:var(--dis-tab-h) !important}
+html.dis-mob.dis-f-bottomTabs #layers-tray{bottom:var(--dis-tab-h) !important}
+html.dis-mob.dis-f-bottomTabs .leaflet-bottom{bottom:var(--dis-tab-h)}
+html.dis-mob.dis-f-bottomTabs #reader.rd-sheet{bottom:var(--dis-tab-h)}
+html.dis-mob.dis-f-bottomTabs #reader.rd-sheet.rd-full{height:calc(100dvh - var(--dis-tab-h))}
+html.dis-mob.dis-f-bottomTabs #discover-sheet,html.dis-mob.dis-f-bottomTabs #mission-sheet,html.dis-mob.dis-f-bottomTabs #directions-sheet{bottom:calc(var(--dis-tab-h) + 8px) !important;max-height:calc(100dvh - var(--dis-tab-h) - 132px) !important}
+html.dis-mob.dis-f-bottomTabs #bi-sheet{bottom:var(--dis-tab-h)}
+html.dis-mob.dis-f-bottomTabs #bi-toast{bottom:calc(var(--dis-tab-h) + 16px)}
+/* ================= DESKTOP ================= */
+html.dis-desk.dis-f-rail #dis-rail{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;left:0;top:0;bottom:0;width:var(--dis-rail-w);padding:12px 0;box-sizing:border-box;background:var(--dis-surf);border-right:1px solid var(--dis-line);z-index:1170}
+#dis-rail .dis-logo{width:44px;height:44px;border-radius:12px;background:var(--dis-gold);color:var(--dis-on-gold);display:grid;place-items:center;font:900 15px system-ui,sans-serif;margin-bottom:10px}
+#dis-rail button{appearance:none;width:60px;height:60px;border:0;border-radius:14px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:650 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--dis-muted);cursor:pointer}
+#dis-rail button:hover{background:var(--dis-surf2)}#dis-rail button[aria-current="page"]{background:var(--dis-surf2);color:var(--dis-text)}
+#dis-rail .dis-spacer{flex:1}
+html.dis-desk.dis-f-sidePanel #dis-side{display:block;position:fixed;left:var(--dis-rail-w);top:0;bottom:0;width:var(--dis-side-w);background:var(--dis-bg);border-right:1px solid var(--dis-line);z-index:30}
+#dis-side .dis-side-empty{position:absolute;left:16px;right:16px;top:var(--dis-side-top);padding:16px;border-radius:14px;background:var(--dis-surf);border:1px solid var(--dis-line);color:var(--dis-text)}
+#dis-side .dis-side-empty h2{font-size:20px;margin:0 0 6px}#dis-side .dis-side-empty p{color:var(--dis-muted);margin:0 0 12px;font-size:15px}
+html.dis-has-card #dis-side .dis-side-empty{display:none}
+html.dis-desk.dis-f-sidePanel #app{margin-left:calc(var(--dis-rail-w) + var(--dis-side-w));width:calc(100% - var(--dis-rail-w) - var(--dis-side-w)) !important}
+html.dis-desk.dis-f-sidePanel body.rd-split #app{width:calc(100% - var(--dis-rail-w) - var(--dis-side-w) - var(--rd-w,440px)) !important}
+html.dis-desk.dis-f-sidePanel #site-search{position:fixed !important;left:calc(var(--dis-rail-w) + 16px);top:16px;width:calc(var(--dis-side-w) - 32px);margin:0;z-index:5}
+html.dis-desk.dis-f-sidePanel #site-search-input{min-height:48px;border-radius:24px}
+html.dis-desk.dis-f-chips #dis-chips{display:flex;flex-wrap:wrap;position:fixed;left:calc(var(--dis-rail-w) + 16px);top:76px;width:calc(var(--dis-side-w) - 32px)}
+html.dis-desk.dis-f-chips .dis-chip{box-shadow:none}
+html.dis-desk.dis-f-sidePanel #story.is-open{position:fixed !important;left:calc(var(--dis-rail-w) + 16px) !important;right:auto !important;width:calc(var(--dis-side-w) - 32px) !important;top:var(--dis-side-top) !important;bottom:16px !important;height:auto !important;max-height:none !important;transform:none !important;border:1px solid var(--dis-line);border-radius:14px;background:var(--dis-surf);overflow:auto;z-index:60}
+html.dis-desk.dis-f-sidePanel #story.is-open .story-handle{display:none}
+html.dis-desk.dis-f-sidePanel #layers-tray{position:fixed !important;left:var(--dis-rail-w) !important;right:auto !important;top:0 !important;bottom:0 !important;width:var(--dis-side-w) !important;height:auto !important;max-height:none !important;z-index:1160}
+html.dis-desk.dis-f-sidePanel #discover-sheet,html.dis-desk.dis-f-sidePanel #mission-sheet,html.dis-desk.dis-f-sidePanel #directions-sheet,html.dis-desk.dis-f-sidePanel #bi-sheet{left:calc(var(--dis-rail-w) + 16px) !important;right:auto !important;width:calc(var(--dis-side-w) - 32px) !important;max-width:none !important;top:var(--dis-side-top) !important;bottom:16px !important;max-height:none !important;margin:0 !important;border-radius:14px}
+html.dis-desk.dis-f-sidePanel #dis-fab{display:flex;align-items:center;gap:8px;position:fixed;left:calc(var(--dis-rail-w) + var(--dis-side-w) + 20px);bottom:28px;height:56px;padding:0 20px 0 16px;border-radius:28px;border:0;background:var(--dis-gold);color:var(--dis-on-gold);font:800 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:45;cursor:pointer}
+/* ---------- light theme (review palette) ---------- */
+html.bi-light body{background:var(--dis-bg);color:var(--dis-text)}
+html.bi-light #story,html.bi-light #bi-sheet,html.bi-light #layers-tray,html.bi-light #discover-sheet,html.bi-light #mission-sheet,html.bi-light #directions-sheet,html.bi-light .welcome-card,html.bi-light #onboarding-tip,html.bi-light #helpful-hints .hh-card,html.bi-light .bi-note-card{background:var(--dis-surf) !important;color:var(--dis-text) !important;border-color:var(--dis-line) !important}
+html.bi-light #story *:not(.tag):not(.gr-badge):not(a):not(button):not(code),html.bi-light #bi-sheet *:not(a):not(button):not(.bi-chip):not(.bi-chip *),html.bi-light #layers-tray *:not(button):not(.chip-dot),html.bi-light .welcome-card *:not(button),html.bi-light #onboarding-tip *:not(button),html.bi-light #helpful-hints .hh-card *:not(button),html.bi-light #discover-sheet *:not(button),html.bi-light #mission-sheet *:not(button),html.bi-light #directions-sheet *:not(button){color:var(--dis-text);border-color:var(--dis-line)}
+html.bi-light #story .muted,html.bi-light #bi-sheet .muted,html.bi-light .bi-h,html.bi-light .bi-credit{color:var(--dis-muted) !important}
+html.bi-light #story a,html.bi-light #bi-sheet a,html.bi-light .bi-link,html.bi-light #story-body .verses-lsb a{color:var(--dis-link) !important}
+html.bi-light #story details.sx,html.bi-light #story .sx-summary,html.bi-light .bi-card,html.bi-light .bi-search-more,html.bi-light .story-sec,html.bi-light #story-body .verses-lsb a{background:var(--dis-surf2) !important}
+html.bi-light .bi-btn,html.bi-light #helpful-hints .hh-actions button,html.bi-light #onboarding-tip button,html.bi-light .welcome-actions button{background:var(--dis-surf2);color:var(--dis-text);border-color:var(--dis-line)}
+html.bi-light .bi-btn.bi-primary,html.bi-light #helpful-hints .hh-actions button.primary{background:var(--dis-primary);color:var(--dis-on-primary);border-color:var(--dis-primary)}
+html.bi-light .bi-chip{background:var(--dis-surf2);color:var(--dis-link);border-color:var(--dis-line)}
+html.bi-light #site-search-input{background:var(--dis-surf);color:var(--dis-text);border-color:var(--dis-line)}
+html.bi-light #site-search-results{background:var(--dis-surf);color:var(--dis-text)}
+html.bi-light #btn-layers-tray{background:var(--dis-surf);color:var(--dis-text);border-color:var(--dis-line)}
+
+/* desktop: map attribution stays at the map's bottom edge (card is docked in the side panel, not over the map) */
+html.dis-desk.dis-f-sidePanel .leaflet-bottom{bottom:0 !important}
+/* light theme: inner blocks of the sheets/drawer that the base app paints dark */
+html.bi-light :is(#discover-sheet,#mission-sheet,#directions-sheet,#layers-tray) :is(.discover-cat,.discover-sheet-actions,.ap-cat,.era-filter,.mw-actions,.mw-item,.mw-badge,.layer-blurb){background:var(--dis-surf2) !important;color:var(--dis-text) !important;border-color:var(--dis-line) !important}
+html.bi-light :is(#discover-sheet,#mission-sheet,#directions-sheet,#layers-tray) :is(button,select,label.layer-chip,label.gr-tier-chip,label):not(.dis-discover){background:var(--dis-surf) !important;color:var(--dis-text) !important;border:1px solid var(--dis-line) !important}
+html.bi-light :is(#discover-sheet,#mission-sheet,#directions-sheet,#layers-tray) button *{color:inherit !important}
+html.bi-light :is(#discover-sheet,#mission-sheet,#directions-sheet,#layers-tray) .discover-cat-toggle{color:#8A5A00 !important;font-weight:800}
+html.bi-light #layers-tray label.layer-chip:has(input:checked){background:#E3ECFB !important;border-color:var(--dis-primary) !important}
+/* light theme: keep text readable on elements the base app paints dark (reader keeps its layout; only colors adapt) */
+html.bi-light #site-search input{background:var(--dis-surf) !important;color:var(--dis-text) !important;border:1px solid var(--dis-line) !important}
+html.bi-light #site-search input::placeholder{color:var(--dis-muted) !important}
+html.bi-light #reader a.rd-lsb,html.bi-light #reader a.rd-lsb *{background:var(--dis-primary) !important;color:#FFFFFF !important}
+html.bi-light #reader .rd-note,html.bi-light #reader .rd-note *{background:#FFF4D6 !important;color:#5A3A00 !important;border-color:#E8C77A !important}
+html.bi-light #story .tag-unconfirmed{background:var(--dis-surf2) !important;color:var(--dis-text) !important}
+html.bi-light #story .coords-label{background:transparent !important;color:var(--dis-muted) !important}
+html.bi-light #story :is(a.official-web-btn,a.yt-btn){background:var(--dis-surf2) !important;color:var(--dis-link) !important;border:1px solid var(--dis-line) !important}
+html.bi-light #story .gr-badge{color:var(--dis-text) !important}
+html.bi-light #story .story-close{background:var(--dis-surf2) !important;color:var(--dis-text) !important;border:1px solid var(--dis-line) !important}
+/* item 6: nothing under 12px. These base-app labels were 10.5-11.5px; raise them to 12px (all were below 12, so nothing shrinks). */
+html.dis-f-typeScale :is(.gr-badge,.bulk-toggle-hint,.era-filter-help,#story .muted,#story .tag,.tag-unconfirmed,.coords-row .coords-label,.gr-meta,.ref-read,.apa-block .apa-copy1,#discover-sheet .cat-count,#discover-sheet .dp-meta,#helpful-hints .hh-opt,.welcome-hints-row .muted,.ap-bm .muted,#layers-tray .muted,#app-welcome .muted){font-size:12px !important}
+html.dis-f-typeScale #reader .rd-vn{font-size:max(12px,.62em) !important}
+/* build 20261001-bn: reader full screen + verses first */
+#reader .rd-body{padding-top:8px}
+#reader .rd-top{flex:none;padding:0 0 8px;margin:0 0 10px;border-bottom:1px solid #334155;font-family:system-ui,sans-serif}
+#reader .rd-toprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+#reader .rd-toprow .rd-lsb{flex:1 1 180px;margin:0;font-size:.95rem;padding:6px 12px}
+#reader .bi-places-tg{flex:0 0 auto;margin:0;color:#e2e8f0}
+#reader .bi-places-tg .bi-places-car{display:inline-block;transition:transform .15s}
+#reader .bi-places-tg[aria-expanded="true"] .bi-places-car{transform:rotate(90deg)}
+#reader .rd-top .rd-note{font-size:.75rem;padding:4px 8px}
+#reader .rd-top > :last-child{margin-bottom:0}
+#reader .bi-places-lw{display:none}#reader.rd-desk.rd-full .bi-places-lw{display:inline}
+#reader .rd-toprow .rd-lsb{white-space:nowrap}
+html.dis-mob.dis-f-bottomTabs #reader.rd-sheet .rd-body{padding-bottom:56px}
+#reader .rd-body{scroll-padding-bottom:24px}
+#reader.rd-desk.rd-full{left:var(--rd-full-left,0px);width:auto;border-left:1px solid #334155;z-index:1185}
+#reader.rd-desk.rd-full .rd-resizer{display:none}
+#reader.rd-desk.rd-full .rd-body > *{max-width:46em;margin-left:auto;margin-right:auto}
+#reader.rd-desk.rd-full .rd-tools{justify-content:center}
+#reader .rd-size[aria-pressed="true"]{border-color:var(--accent,#38bdf8)}
+html.bi-light #reader .bi-places-tg{color:var(--dis-link,#0369a1)}
+html.bi-light #reader .rd-top{border-color:#cbd5e1}
+@media (prefers-reduced-motion:reduce){#reader .bi-places-tg .bi-places-car{transition:none}}
+
+html.bi-light #story .coords-row{background:var(--dis-surf2) !important;color:var(--dis-text) !important;border-color:var(--dis-line) !important}
+html.dis-f-typeScale :is(#directions-sheet .dir-stop-list .dir-ord,#directions-sheet .dir-stop-list .dir-rm,#mission-sheet .mw-filters label,#mission-sheet .mw-count,#mission-sheet .mw-item .mw-sub,.dig-status-badge,.dig-status-badge *){font-size:12px !important}
+html.dis-f-typeScale #directions-sheet .dir-stop-list .dir-ord{width:26px;height:26px}
+html.dis-f-typeScale #directions-sheet .dir-stop-list .dir-rm{min-height:44px;min-width:44px}
+/* closed Layers drawer must never catch taps (docked desktop drawer keeps full height when closed) */
+html.dis-shell #layers-tray:not(.is-open),html.dis-shell #layers-tray:not(.is-open) *{visibility:hidden !important;pointer-events:none !important}
+/* base app dims every button to 75%; shell controls stay solid (Discover gold must read as #1A1206 on #E8B04A) */
+html.dis-shell :is(#dis-rail,#dis-tabs,#dis-chips,#dis-side) button,html.dis-shell #dis-fab{opacity:1 !important}
+html.dis-desk.dis-f-sidePanel #site-search input{opacity:1 !important}

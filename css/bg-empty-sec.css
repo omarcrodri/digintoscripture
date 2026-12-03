@@ -1,0 +1,2 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+.story-sec:not(:has(> :not(h3):not(h4):not([data-gr-hidden]))){display:none}
