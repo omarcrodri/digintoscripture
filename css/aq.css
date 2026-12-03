@@ -1,0 +1,9 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+
+.apa-block{margin:6px 0 4px}
+.apa-block ol{padding-left:0;list-style:none;margin:6px 0}
+.apa-block li{padding-left:2em;text-indent:-2em;margin:0 0 8px;line-height:1.45;word-break:break-word}
+.apa-block .apa-copy1{margin-left:6px;font-size:11px;padding:1px 6px;text-indent:0;border-radius:6px;border:1px solid #475569;background:#1e293b;color:#e2e8f0}
+.apa-block .apa-copyall{font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid #38bdf8;background:#0c4a6e;color:#f0f9ff}
+.apa-block .apa-status{font-size:12px;margin-left:8px}
+.apa-orig{display:none !important}

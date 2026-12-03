@@ -1,0 +1,30 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+
+#btn-mission{font-size:.78rem;padding:7px 12px;border-radius:999px;border:1px solid #16a34a;background:#15803d;color:#f0fdf4;cursor:pointer;font-weight:700;white-space:nowrap}
+#btn-mission[aria-expanded="true"]{background:#166534;border-color:#86efac;box-shadow:0 0 0 2px rgba(134,239,172,.35)}
+@media (max-width:640px){#btn-mission{font-size:.85rem;padding:9px 14px;min-height:40px}}
+#mission-sheet{position:fixed;left:12px;right:12px;bottom:12px;z-index:1205;max-width:440px;max-height:min(85vh,660px);max-height:min(85dvh,660px);margin:0 auto;background:#0b1220;border:1px solid #166534;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:12px 14px 10px;color:#e2e8f0;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#mission-sheet[hidden]{display:none !important}
+#mission-sheet h2{margin:0 0 4px;font-size:1rem;color:#4ade80}
+#mission-sheet .mw-lead{margin:0 0 8px;font-size:.76rem;color:#94a3b8;line-height:1.35}
+#mission-sheet .mw-filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+#mission-sheet,#mission-sheet *{box-sizing:border-box}
+#mission-sheet{overflow-x:hidden}
+#mission-sheet .mw-filters label{display:flex;flex-direction:column;font-size:.68rem;color:#94a3b8;gap:2px;min-width:0}
+#mission-sheet .mw-filters select{width:100%;min-width:0}
+#mission-sheet select{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:6px;font-size:.8rem;min-height:34px}
+#mission-sheet .mw-count{font-size:.74rem;color:#86efac;margin:0 0 6px}
+#mission-sheet .mw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#mission-sheet .mw-item{border:1px solid #334155;border-radius:10px;background:#111827;padding:8px 10px;cursor:pointer}
+#mission-sheet .mw-item:hover,#mission-sheet .mw-item:focus{border-color:#22c55e;outline:none}
+#mission-sheet .mw-item b{display:block;font-size:.84rem;color:#f8fafc}
+#mission-sheet .mw-item .mw-sub{font-size:.74rem;color:#cbd5e1}
+.mw-badge{display:inline-block;font-size:.66rem;font-weight:700;border-radius:999px;padding:1px 7px;margin:2px 4px 0 0;border:1px solid #475569;color:#e2e8f0;background:#0f172a}
+.mw-badge.s-Upcoming{border-color:#22c55e;color:#bbf7d0}.mw-badge.s-Full{border-color:#f59e0b;color:#fde68a}.mw-badge.s-Past{border-color:#64748b;color:#94a3b8}
+.mw-badge.ca{border-color:#a78bfa;color:#ddd6fe}
+#mission-sheet .mw-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:-10px;background:#0b1220;padding:8px 0 2px;margin-top:8px}
+#mission-sheet .mw-actions button{appearance:none;border:1px solid #475569;background:#1e293b;color:#e2e8f0;border-radius:8px;padding:6px 12px;font-size:.78rem;font-weight:600;min-height:36px;cursor:pointer}
+.mw-signup{display:inline-block;padding:9px 14px;border-radius:8px;background:#15803d;color:#fff !important;text-decoration:none;font-weight:700;border:1px solid #22c55e}
+.mw-pin{width:24px;height:24px;border-radius:50%;background:#052e16;border:2px solid #22c55e;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbf7d0;font-weight:800}
+.mw-pin.ca{border-style:dashed;border-color:#a78bfa}
+.chip-dot.mission-work{background:#22c55e !important}
