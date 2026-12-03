@@ -1,0 +1,123 @@
+name: Claim update
+description: Propose adding, changing, sourcing, or hiding a claim on an existing pin.
+title: "Claim update: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to update a **claim** on an existing pin (add, change, add a named source, or keep a claim hidden).
+
+        Pin features carry a `claims` array. A typical claim has `id` (a `C…` identifier), `field`, `text`, `tier`, and usually `source`. Built-in layer claims also live in `claims-index.json` and are merged onto pins by id. Pin details group visible claims under “Sources by tier.”
+
+        Use only the existing tier values: **Tanakh** (`tanakh`), **NT** (`nt`), **Oral Tradition** (`oral`), **Contested** (`contested` — two sides shown, no verdict), **Archaeology/Scholarship** (`scholarship`), and **Interpretation** (`interpretive`). Untagged or untiered lines always show. Do not treat a contested claim as settled.
+
+        Strength and caveat fields already used on claims:
+
+        - `strength`: `strong`, `mixed`, `contested`, `weak`
+        - `strength_reason` (and sometimes `strength_source`)
+        - `caveat` (the caution line; when claim `solidity` is `debated`, the drawer may label it “Caveat:”)
+        - Claim `solidity` values already used include `debated`, `tradition`, `traditional`, `low`, and `weak`
+
+        Untraceable claim texts stay hidden from users until a named source is added (`untraceable`, `hidden_reason`, and `data/hidden-claims.json`). Do not put untraceable wording into visible drawer fields.
+
+        Verse references in the UI are labeled Bible (LSB). This repo does not store Legacy Standard Bible text. Drawer text must not mention the Creation Museum or the Ark Encounter.
+
+        Content rules are also being documented in `CONTRIBUTING.md` (issue #3 / pull request #14), which may not be on `main` yet.
+
+  - type: input
+    id: pin_id
+    attributes:
+      label: pin_id
+      description: |
+        The pin identifier (GeoJSON properties.id). Visitor-rules and Divine Name rows join on pin_id + layer. Keep composite ids whole (for example DAN-01,DAN-02).
+      placeholder: JER-NT-03
+    validations:
+      required: true
+
+  - type: input
+    id: layer
+    attributes:
+      label: layer
+      description: |
+        The pin's layer. The GeoJSON layer property typically uses underscores (ot_digs, nt_digs); visitor-rules.json join keys use hyphens (ot-digs, nt-digs); layer filenames use hyphens (ot-digs.geojson). Use the form that matches the file you are changing, and mention both if needed.
+      placeholder: nt_digs (nt-digs.geojson)
+    validations:
+      required: true
+
+  - type: input
+    id: claim_id
+    attributes:
+      label: Claim id
+      description: |
+        Existing claim id (a C… identifier, for example C03936). For a new claim, write proposed or leave a short note that an id still needs to be assigned in the same style.
+      placeholder: C03936
+    validations:
+      required: true
+
+  - type: input
+    id: claim_field
+    attributes:
+      label: Claim field
+      description: |
+        The claim field already used on this layer (for example dig, found, notes, support, or caveats). Match the layer you are editing.
+      placeholder: dig
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_kind
+    attributes:
+      label: What kind of update?
+      options:
+        - Add a new claim
+        - Change existing claim text or fields
+        - Add or replace a named source (including unhiding a claim)
+        - Mark or keep a claim hidden until a named source is added
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: sources
+      description: |
+        Named source or sources for this claim (the claim source field). To show a previously hidden claim, add a named source and only then remove it from the hidden list as part of that sourced change. If the claim should stay hidden, say so and do not invent a source.
+      placeholder: |
+        Source — URL or citation
+    validations:
+      required: true
+
+  - type: textarea
+    id: caveat
+    attributes:
+      label: caveat
+      description: |
+        Claim-level caution and honesty fields (caveat, strength, strength_reason, and solidity when they apply). Use only strength and solidity values already used in the layers, listed in the introduction above. If there is no caveat, say so explicitly and why. Write in the same careful, provisional voice already in the files.
+      placeholder: |
+        strength:
+        strength_reason:
+        solidity:
+        caveat:
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed claim text and details
+      description: |
+        Proposed text, tier, and any other claim fields you are changing. If this is contested, include both sides and no verdict. Keep Scripture claims, excavation facts, ministry readings, and popular hypotheses distinct.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I am using only existing claim tiers and strength or solidity values, and I am not treating a contested claim as settled.
+          required: true
+        - label: I am not putting untraceable wording into visible drawer fields, and I have a named source if this claim should be shown.
+          required: true
+        - label: Drawer text in this proposal does not mention, summarize, or quote the Creation Museum or the Ark Encounter.
+          required: true

@@ -1,0 +1,105 @@
+name: New pin/layer
+description: Propose a new map pin on an existing layer, or a new data layer.
+title: "New pin/layer: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to propose a **new pin** on an existing layer or a **new layer**.
+
+        This repository *is* the site: a merge to `main` publishes on GitHub Pages. Keep the proposal scoped. Do not invent claims: follow the fields and language already used in the GeoJSON layers and related JSON.
+
+        Preserve scholarly caution, visitor rules, the Yahweh / LSB emphasis, and the existing claims system:
+
+        - Overstating a result does not honor the Creator. Keep Scripture claims, excavation facts, ministry readings, and popular hypotheses distinct.
+        - Verse references in the UI are labeled Bible (LSB). This repo does not store Legacy Standard Bible text. Where a pin has a Divine Name display row, the footnote uses יהוה / Paleo 𐤉𐤄𐤅𐤄 (YHWH).
+        - Claims use the existing tiers (`tanakh`, `nt`, `oral`, `contested`, `scholarship`, `interpretive`). Contested claims show two sides and no verdict.
+        - Pin details drawers must not mention the Creation Museum or the Ark Encounter (pins for those places may stay on the map).
+        - Ministry attractions are not digs. The ministry-places layer is for attractions and publisher pins, off by default.
+
+        Content rules are also being documented in `CONTRIBUTING.md` (issue #3 / pull request #14), which may not be on `main` yet.
+
+  - type: dropdown
+    id: change_kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - New pin on an existing layer
+        - New layer (and its first pin or pins)
+    validations:
+      required: true
+
+  - type: input
+    id: pin_id
+    attributes:
+      label: pin_id
+      description: |
+        The pin identifier. On GeoJSON pins this is properties.id (for example DAN-01, JER-NT-03, or a composite id kept whole such as DAN-01,DAN-02). Visitor-rules and Divine Name rows join on pin_id + layer. For a new pin, give the proposed id.
+      placeholder: JER-NT-03
+    validations:
+      required: true
+
+  - type: input
+    id: layer
+    attributes:
+      label: layer
+      description: |
+        The layer this pin belongs to, or the proposed new layer name and GeoJSON file. The GeoJSON layer property typically uses underscores (ot_digs, nt_digs); visitor-rules.json join keys use hyphens (ot-digs, nt-digs); layer filenames use hyphens (ot-digs.geojson). Use the form that matches the file you are changing, and mention both if needed.
+      placeholder: ot_digs (ot-digs.geojson)
+    validations:
+      required: true
+
+  - type: input
+    id: pin_name
+    attributes:
+      label: Pin or layer name
+      description: |
+        The display name (properties.name), or the proposed layer title if this is a new layer.
+      placeholder: Tel Dan (Tell el-Qadi)
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: sources
+      description: |
+        Named sources for the pin (and for any claims you are proposing). Use the same kind of source already stored on claims and the pin sources field. Untraceable wording stays hidden until a named source is added (claim untraceable, and data/hidden-claims.json).
+      placeholder: |
+        - Source name — URL or citation
+    validations:
+      required: true
+
+  - type: textarea
+    id: caveat
+    attributes:
+      label: caveat
+      description: |
+        Pin-level caution and honesty fields. Match the layer you are editing. Layers already use caveats, and sometimes caveat, solidity_caveat, location_caveat, or surveyor_caveat. Pin solidity (or surveyor_solidity) ratings already in use include strong, mixed, and weak (welcome text), plus supported, contested, high, medium, low, and short n/a notes on some layers. Write in the same careful, provisional voice already in the files (what is excavated vs. what is interpretation, tradition, or overclaim). If there is no caveat, say so explicitly and why.
+      placeholder: |
+        Field (for example caveats or location_caveat):
+        Solidity:
+        Caveat text:
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal details
+      description: |
+        What should be added, including location if known, and any claims (id, field, text, tier, source) you are proposing. Do not treat a contested claim as settled.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I am not inventing claims, tiers, or strength words beyond those already used in the layers.
+          required: true
+        - label: Drawer text in this proposal does not mention, summarize, or quote the Creation Museum or the Ark Encounter.
+          required: true
+        - label: I have kept Scripture claims, excavation facts, ministry readings, and popular hypotheses distinct, and I have not overstated the evidence.
+          required: true
