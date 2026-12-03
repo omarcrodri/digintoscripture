@@ -103,38 +103,6 @@
    "gallery_label": "Photo gallery"
   },
   {
-   "pin_id": "CRF-02",
-   "gallery_url": "https://creationmuseum.org/blog/2011/06/16/around-the-main-hall-part-1/",
-   "gallery_host": "creationmuseum.org",
-   "gallery_cite": "Creation Museum",
-   "gallery_note": "Creation Museum ministry blog about a main-hall display; outbound link only.",
-   "gallery_label": "Photo gallery"
-  },
-  {
-   "pin_id": "CRF-03",
-   "gallery_url": "https://arkencounter.com/blog/2022/08/04/new-green-river-formation-exhibit-open/",
-   "gallery_host": "arkencounter.com",
-   "gallery_cite": "Ark Encounter",
-   "gallery_note": "Ark Encounter ministry blog about the Green River Formation exhibit.",
-   "gallery_label": "Photo gallery"
-  },
-  {
-   "pin_id": "CRF-04",
-   "gallery_url": "https://creationmuseum.org/blog/2006/03/01/the-death-march-of-the-horseshoe-crab/",
-   "gallery_host": "creationmuseum.org",
-   "gallery_cite": "Creation Museum",
-   "gallery_note": "Creation Museum ministry blog about the horseshoe crab display.",
-   "gallery_label": "Photo gallery"
-  },
-  {
-   "pin_id": "CRF-05",
-   "gallery_url": "https://creationmuseum.org/blog/2024/05/24/new-dinosaur-exhibit-coming-to-creation-museum/",
-   "gallery_host": "creationmuseum.org",
-   "gallery_cite": "Creation Museum",
-   "gallery_note": "Creation Museum ministry blog about dinosaur exhibit sculptures (not the Mongolian fossil itself).",
-   "gallery_label": "Photo gallery"
-  },
-  {
    "pin_id": "CRF-12",
    "gallery_url": "https://www.nhm.ac.uk/discover/dino-directory/archaeopteryx.html",
    "gallery_host": "nhm.ac.uk",
@@ -156,14 +124,6 @@
    "gallery_host": "si.edu",
    "gallery_cite": "Smithsonian",
    "gallery_note": "Smithsonian collections snapshot page.",
-   "gallery_label": "Photo gallery"
-  },
-  {
-   "pin_id": "CRF-16",
-   "gallery_url": "https://creationmuseum.org/press/million-dinosaur-exhibit-dedicated-today/",
-   "gallery_host": "creationmuseum.org",
-   "gallery_cite": "Creation Museum",
-   "gallery_note": "Creation Museum press page; specimen also associated with Museum of the Rockies.",
    "gallery_label": "Photo gallery"
   },
   {
