@@ -21,6 +21,8 @@ A service worker (`sw.js`) caches the app and, after the first visit, opened Bib
 
 Verse references in the UI are labeled **Bible (LSB)**. The in-app reader can display WEB or KJV from this repo. Choosing LSB, or following an LSB link, goes to [read.lsbible.org](https://read.lsbible.org/) only; no LSB text is stored here.
 
+Pin lists labeled **Bible (LSB)** are reference links only and do not come from `bible/kjv-s/` (that folder is Strong’s-tagged KJV for the reader). Details: [`bible/kjv-s/README.md`](./bible/kjv-s/README.md).
+
 Where a pin has a Divine Name display row, this footnote appears under the LSB verse list:
 
 > Divine Name: יהוה / Paleo 𐤉𐤄𐤅𐤄 (YHWH).

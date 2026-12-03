@@ -17,7 +17,7 @@ body:
         - Pin details drawers must not mention the Creation Museum or the Ark Encounter (pins for those places may stay on the map).
         - Ministry attractions are not digs. The ministry-places layer is for attractions and publisher pins, off by default.
 
-        Content rules are also being documented in `CONTRIBUTING.md` (issue #3 / pull request #14), which may not be on `main` yet.
+        Content rules are documented in [`CONTRIBUTING.md`](https://github.com/omarcrodri/digintoscripture/blob/main/CONTRIBUTING.md).
 
   - type: dropdown
     id: change_kind
