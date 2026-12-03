@@ -1,0 +1,111 @@
+name: Visitor-rule change
+description: Propose adding, updating, or removing a visitor-rules.json row for a pin.
+title: "Visitor-rule change: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to change a **visitor rule** in `visitor-rules.json`. Rows join by `pin_id` + `layer` and appear in the pin drawer as “Visitor rules: …” under the travel advisory, with a reminder to check before you go. If a pin has no row, the app shows no visitor-rules line.
+
+        Current `visitor-rules.json` join keys use hyphenated layer names (`ot-digs`, `nt-digs`). The GeoJSON `layer` property for those layers is typically `ot_digs` / `nt_digs`. Use the visitor-rules join form here, and mention the GeoJSON form if it helps identify the pin. Composite pin ids are kept whole. A pin may have more than one row; they render in file order.
+
+        Existing row fields: `pin_id`, `layer`, `pin_name`, `rule_line`, `rule_type`, `source_name`, `source_url`, `source_type`, `as_of`, `solidity`, and `note`. The drawer renders `rule_line` and an “As of …” source line. It does not render `note`, `solidity`, or `rule_type` (those are for the team).
+
+        `rule_line` is a short paraphrase, not a paste of the source text, except for short quoted U.S. government phrasing already used that way. Include the reminder to check before you go. Keep wording careful and neutral where authorities disagree.
+
+        `rule_type` values already used include `photography`, `dress-code`, `military-zone`, `religious-items`, `faith-access`, `prayer-rules`, `permit`, `hours-gates`, `citizenship-access`, `booking-required`, and `age-limit`. `source_type` values already used include `us-gov` and `site-authority`. `solidity` values already used on these rows include `strong` and `mixed`.
+
+        Verse references in the UI are labeled Bible (LSB). This repo does not store Legacy Standard Bible text. Drawer text must not mention the Creation Museum or the Ark Encounter.
+
+        Content rules are also being documented in `CONTRIBUTING.md` (issue #3 / pull request #14), which may not be on `main` yet.
+
+  - type: dropdown
+    id: change_kind
+    attributes:
+      label: What kind of change?
+      options:
+        - Add a new visitor-rule row
+        - Update an existing visitor-rule row
+        - Remove a visitor-rule row
+    validations:
+      required: true
+
+  - type: input
+    id: pin_id
+    attributes:
+      label: pin_id
+      description: |
+        The pin identifier used in visitor-rules.json (same as the GeoJSON properties.id). Keep composite ids whole (for example DAN-01,DAN-02).
+      placeholder: JER-NT-03
+    validations:
+      required: true
+
+  - type: input
+    id: layer
+    attributes:
+      label: layer
+      description: |
+        The visitor-rules join-key layer. Current rows use ot-digs or nt-digs (hyphens). The matching GeoJSON layer property is typically ot_digs or nt_digs. Use the visitor-rules form here.
+      placeholder: nt-digs
+    validations:
+      required: true
+
+  - type: input
+    id: pin_name
+    attributes:
+      label: Pin name
+      description: |
+        The pin_name as it should appear on the visitor-rules row (or the current name, if you are updating or removing a row).
+      placeholder: Jerusalem — Western Wall Tunnels / Temple Mount Western Wall
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: sources
+      description: |
+        Named source for the rule. Existing row fields are source_name, source_url, and source_type (values already used include us-gov and site-authority). Give as_of if you have it. If you are removing a row, cite the source or reason that supports removal.
+      placeholder: |
+        source_name:
+        source_url:
+        source_type:
+        as_of:
+    validations:
+      required: true
+
+  - type: textarea
+    id: caveat
+    attributes:
+      label: caveat
+      description: |
+        Team honesty fields for this row (solidity and note are stored but not rendered in the drawer). Use solidity values already used on visitor-rules rows (strong, mixed) if they apply. Record uncertainty, contested enforcement, or why a rule is limited. If there is no caveat, say so explicitly and why.
+      placeholder: |
+        solidity:
+        note / caveat:
+    validations:
+      required: true
+
+  - type: textarea
+    id: rule_line
+    attributes:
+      label: Proposed rule_line
+      description: |
+        The visitor-rules paraphrase that would appear after “Visitor rules:”. Include the reminder to check before you go. Do not replace a paraphrase with a paste of the source, except for short quoted U.S. government phrasing already used that way. If you are removing a row, explain why instead of proposing a new line. You may also list rule_type values from the introduction, if you know them.
+      placeholder: |
+        rule_line: … Check before you go.
+        rule_type:
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The rule_line is a short paraphrase (not a source paste) and includes a reminder to check before you go, or I am proposing a removal and have explained why.
+          required: true
+        - label: I have not invented visitor-rule fields or solidity words beyond those already used in visitor-rules.json.
+          required: true
+        - label: Drawer text in this proposal does not mention, summarize, or quote the Creation Museum or the Ark Encounter.
+          required: true
