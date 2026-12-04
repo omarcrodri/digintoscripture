@@ -1492,14 +1492,14 @@ html.bi-light #dis-badge-shelf h3{color:#8A5A00}</style>
             <label class="layer-chip"><input type="checkbox" id="tog-ministry-places" class="layer-toggle"/> <span class="chip-dot ministry-places" aria-hidden="true"></span><span class="chip-name">Ministry places</span></label>
             <button type="button" class="layer-info-btn" aria-expanded="false" aria-controls="blurb-ministry-places" title="About Ministry places" aria-label="About Ministry places">i</button>
           </div>
-          <p class="layer-blurb" id="blurb-ministry-places" hidden>Ark Encounter, Creation Museum, and HalleluYah Scriptures publisher pin. Ministry attractions / publisher — not digs. Off by default.</p>
+          <p class="layer-blurb" id="blurb-ministry-places" hidden>Ministry attractions and a HalleluYah Scriptures publisher pin. Ministry attractions / publisher — not digs. Off by default.</p>
         </div>
           <div class="layer-chip-wrap" data-layer="creature-finds">
           <div class="layer-chip-row">
             <label class="layer-chip"><input type="checkbox" id="tog-creature-finds" class="layer-toggle"/> <span class="chip-dot creature-finds" aria-hidden="true"></span><span class="chip-name">Creature finds</span></label>
             <button type="button" class="layer-info-btn" aria-expanded="false" aria-controls="blurb-creature-finds" title="About Creature finds" aria-label="About Creature finds">i</button>
           </div>
-          <p class="layer-blurb" id="blurb-creature-finds" hidden>Fossil and preserved-remains finds (dig sites, specimens, bone beds, soft-tissue reports). Each drawer opens with Creation Museum / Ark Encounter coverage, then find facts and sources. Private-land sites are pinned at the nearest town. Link-out only. Off by default.</p>
+          <p class="layer-blurb" id="blurb-creature-finds" hidden>Fossil and preserved-remains finds (dig sites, specimens, bone beds, soft-tissue reports). Drawers give find facts and sources. Private-land sites are pinned at the nearest town. Link-out only. Off by default.</p>
         </div>
           <div class="layer-chip-wrap" data-layer="travel-advisory">
           <div class="layer-chip-row">
@@ -1555,7 +1555,7 @@ html.bi-light #dis-badge-shelf h3{color:#8A5A00}</style>
             <label class="layer-chip"><input type="checkbox" id="tog-pack-kh" class="layer-toggle"/> <span class="chip-dot" style="background:#22c55e" aria-hidden="true"></span><span class="chip-name">Ken Ham (Answers in Genesis)</span></label>
             <button type="button" class="layer-info-btn" aria-expanded="false" aria-controls="blurb-pack-kh" title="About Ken Ham (Answers in Genesis)" aria-label="About Ken Ham (Answers in Genesis)">i</button>
           </div>
-          <p class="layer-blurb" id="blurb-pack-kh" hidden>Places mentioned in videos on Ken Ham's YouTube channel, paraphrased and cited. AiG holds a young-earth view most scientists reject; pins report what was said, without endorsement. Ark Encounter and Creation Museum mentions are on their existing pins. Off by default.</p>
+          <p class="layer-blurb" id="blurb-pack-kh" hidden>Places mentioned in videos on Ken Ham's YouTube channel, paraphrased and cited. AiG holds a young-earth view most scientists reject; pins report what was said, without endorsement. Off by default.</p>
         </div>
           <div class="layer-chip-wrap" data-layer="pack-min">
           <div class="layer-chip-row">
@@ -2652,10 +2652,65 @@ function formatDigHalt(p){
   return h.summary ? `<p>${esc(h.summary)}</p>` : '';
 }
 
+function attractionMentionRe(){
+  return /Creation Museum|Ark Encounter/i;
+}
+function stripAttractionMentions(s){
+  if(s == null) return '';
+  const text = String(s);
+  if(!attractionMentionRe().test(text)) return text;
+  if(/[.!?]/.test(text)){
+    return text.split(/(?<=[.!?])\s+|\n+/).filter(function(sent){
+      return sent && !attractionMentionRe().test(sent);
+    }).join(' ').replace(/[ \t]{2,}/g, ' ').trim();
+  }
+  return text.replace(/Creation Museum|Ark Encounter/gi, '')
+    .replace(/\s*·\s*(·\s*)+/g, ' · ')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+function scrubAttractionDrawer(root){
+  if(!root || typeof document === 'undefined' || !root.querySelectorAll) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(!n.nodeValue || !attractionMentionRe().test(n.nodeValue)) return;
+    const next = stripAttractionMentions(n.nodeValue);
+    if(next !== n.nodeValue) n.nodeValue = next;
+  });
+  ['aria-label','title','alt','data-apa'].forEach(function(attr){
+    root.querySelectorAll('[' + attr + ']').forEach(function(el){
+      const cur = el.getAttribute(attr);
+      if(!cur || !attractionMentionRe().test(cur)) return;
+      const next = stripAttractionMentions(cur);
+      if(next) el.setAttribute(attr, next);
+      else el.removeAttribute(attr);
+    });
+  });
+  root.querySelectorAll('.story-sec').forEach(function(sec){
+    const text = (sec.textContent || '').replace(/\s+/g, ' ').trim();
+    const h = sec.querySelector('h3');
+    const hText = h ? (h.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    if(!text || text === hText) sec.remove();
+  });
+  root.querySelectorAll('p,li').forEach(function(el){
+    if(!el.textContent.trim() && !el.querySelector('a,img,iframe,button')) el.remove();
+  });
+}
+window.attractionMentionRe = attractionMentionRe;
+window.stripAttractionMentions = stripAttractionMentions;
+window.scrubAttractionDrawer = scrubAttractionDrawer;
+
 function formatCreationMinistry(p){
   const cm = p.creation_ministry || null;
   if(!cm) return '';
   const esc = (s) => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const cleanLinks = (arr) => (arr || []).filter(x => {
+    if(!x) return false;
+    return !attractionMentionRe().test([x.title, x.summary, x.url, x.kind].join(' '));
+  });
   const linkList = (arr, label) => {
     if(!arr || !arr.length) return '';
     const items = arr.map(x => {
@@ -2666,14 +2721,13 @@ function formatCreationMinistry(p){
     }).join('');
     return `<p><b>${label}:</b></p><ul>${items}</ul>`;
   };
-  const cov = cm.coverage ? `<p class="muted">Coverage tag: ${esc(cm.coverage)} (ministry view — not dig consensus).</p>` : '';
-  const blurb = cm.blurb || cm.panel_blurb || '';
+  const covRaw = stripAttractionMentions(cm.coverage || '');
+  const cov = covRaw ? `<p class="muted">Coverage tag: ${esc(covRaw)} (ministry view — not dig consensus).</p>` : '';
+  const blurb = stripAttractionMentions(cm.blurb || cm.panel_blurb || '');
   const body = (
     (blurb ? `<p>${esc(blurb)}</p>` : '') +
     cov +
-    linkList(cm.aig, 'Answers in Genesis') +
-    linkList(cm.creation_museum, 'Creation Museum (Petersburg, KY)') +
-    linkList(cm.ark_encounter, 'Ark Encounter (Williamstown, KY)')
+    linkList(cleanLinks(cm.aig), 'Answers in Genesis')
   );
   return body.trim() ? body : '';
 }
@@ -2725,7 +2779,7 @@ function storySections(parts){
     sec('3. Source material / finds', parts.findsHtml || para(parts.finds)) + /* bg E4 */
     sec('4. Extra-biblical (non-canonical only)', extraBiblicalSectionHtml(parts.authors)) +
     sec('5. Present site (build / destruction)', para(parts.present)) +
-    sec('6. Creation ministries (AiG · Creation Museum · Ark Encounter)', parts.creationMinistry || formatCreationMinistry(p)) +
+    sec('6. Creation ministries (Answers in Genesis)', parts.creationMinistry || formatCreationMinistry(p)) +
     sec('7. Official website', owBlock) +
     sec('8. Site authority / contact', parts.authority || formatSiteAuthority(p)) +
     sec('9. Dig halt / suspension', parts.digHalt === false ? '' : (parts.digHalt || formatDigHalt(p))) /* bg E2 */
@@ -3692,6 +3746,8 @@ function digPhotoGalleryHtml(p){
     }
   }
   if(!matches.length) return '';
+  matches = matches.filter(g => !attractionMentionRe().test([g.gallery_cite, g.gallery_note, g.gallery_label].join(' ')));
+  if(!matches.length) return '';
   const esc = (s) => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   const blocks = matches.map(g => {
     if(!g.gallery_url) return '';
@@ -4055,20 +4111,21 @@ function showCreatureFindStory(p, geom){
   const tagLabel = 'Creature find' + (p.subtype ? ' · ' + (SUB[p.subtype] || String(p.subtype).replace(/_/g,' ')) : '');
   const tagStyle = 'background:#1a2e05;border-color:#84cc16;color:#f7fee7';
   const cm = p.cm_ae_evidence || {};
-  // CM/AE evidence lead (creation ministries section body)
+  // Attraction names are omitted from the drawer; find facts stay.
   let cmBody = '';
-  if(cm.drawer_line_1){
+  const line1 = stripAttractionMentions(cm.drawer_line_1 || '');
+  if(line1){
     const cites = [];
-    if(cm.cite_url) cites.push(link(cm.cite_url, 'source'));
-    (cm.cite_urls_more || []).forEach((u, i) => cites.push(link(u, 'more ' + (i+1))));
+    if(cm.cite_url && !attractionMentionRe().test(cm.cite_url)) cites.push(link(cm.cite_url, 'source'));
+    (cm.cite_urls_more || []).forEach((u, i) => { if(!attractionMentionRe().test(u)) cites.push(link(u, 'more ' + (i+1))); });
     const citeBit = cites.length ? ` <span class="muted">(${cites.join(' · ')}; young-earth creation ministry)</span>` : '';
-    const note = cm.note ? `<p class="muted">${esc(cm.note)}</p>` : '';
-    let talk = '';
-    if(p.cm_ae_related_talk && p.cm_ae_related_talk.title){
-      const t = p.cm_ae_related_talk;
-      talk = `<p class="muted">Related talk (not an exhibit): ${link(t.url, t.title)} — young-earth creation ministry</p>`;
-    }
-    cmBody = `<p><b>${esc(cm.drawer_line_1)}</b>${citeBit}</p>${note}${talk}`;
+    cmBody = `<p><b>${esc(line1)}</b>${citeBit}</p>`;
+  }
+  const cmNote = stripAttractionMentions(cm.note || '');
+  if(cmNote) cmBody += `<p class="muted">${esc(cmNote)}</p>`;
+  if(p.cm_ae_related_talk && p.cm_ae_related_talk.title && !attractionMentionRe().test([p.cm_ae_related_talk.title, p.cm_ae_related_talk.url].join(' '))){
+    const t = p.cm_ae_related_talk;
+    cmBody += `<p class="muted">Related talk (not an exhibit): ${link(t.url, t.title)} — young-earth creation ministry</p>`;
   }
   const srcItem = (s) => {
     if(!s) return '';
@@ -4079,7 +4136,10 @@ function showCreatureFindStory(p, geom){
     const note = s.note ? `<br><span class="muted">${esc(s.note)}</span>` : '';
     return `<li>${head}${title}${lab}${disc}${note}</li>`;
   };
-  const occ = (p.other_christian_coverage || []).map(srcItem).join('');
+  const occ = (p.other_christian_coverage || []).filter(s => {
+    if(!s) return false;
+    return !attractionMentionRe().test([s.source, s.title, s.note, s.disclosure, s.label_note, s.url].join(' '));
+  }).map(srcItem).join('');
   if(occ) cmBody += (cmBody ? '' : '') + `<p><b>Other Christian coverage</b></p><ul>${occ}</ul>`;
   // Find facts → Source material / finds
   const ff = p.find_facts || {};
@@ -4507,6 +4567,7 @@ function openStoryPanel(){
     if(btn) btn.onclick = closeStoryPanel;
   }
   scheduleStoryScrollReset();
+  try { scrubAttractionDrawer(body); } catch(e) {}
   try { refreshDirectionsStoryBtn(); } catch(e) {}
 }
 function closeStoryPanel(){
@@ -7494,6 +7555,7 @@ window.digOpenDiscoverTours = function(){
       body.appendChild(blk);
     }
     apply(body); /* bh2: no inline verse text */
+    try { scrubAttractionDrawer(body); } catch(e) {}
   }
   let HID=[]; fetch('./data/hidden-claims.json').then(r=>r.ok?r.json():{texts:[]}).then(d=>{HID=d.texts||[]; scrub(document.body);}).catch(()=>{});
   function scrub(root){
