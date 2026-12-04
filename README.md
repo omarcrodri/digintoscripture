@@ -2,11 +2,11 @@
 
 DigIntoScripture is a static progressive web app that maps the places of the Bible and what archaeology has found there. Tap a pin to see the dig, the finds, how strong the evidence is (strong, mixed, or weak), and the Scripture it connects to. Travel and visitor notes include a reminder to check before you go.
 
-Live site (GitHub Pages, `main` branch root): <https://omarcrodri.github.io/digintoscripture/>
+Live site (GitHub Pages, `main` branch root): <https://digscripture.com>
 
 ## Domain and contact
 
-The domain is `digscripture.com`. It is being connected. Hosting is GitHub Pages with Cloudflare DNS. The site loads at the GitHub Pages URL above until that connection is published. After publish, that URL redirects to <https://digscripture.com>.
+The domain is `digscripture.com`. Hosting is GitHub Pages with Cloudflare DNS. The live site is <https://digscripture.com>. The previous GitHub Pages URL redirects to that domain.
 
 Official contact: [support@digscripture.com](mailto:support@digscripture.com).
 
