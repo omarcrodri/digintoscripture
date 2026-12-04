@@ -4,6 +4,12 @@ DigIntoScripture is a static progressive web app that maps the places of the Bib
 
 Live site (GitHub Pages, `main` branch root): <https://omarcrodri.github.io/digintoscripture/>
 
+## Domain and contact
+
+The domain is `digscripture.com`. It is being connected. Hosting is GitHub Pages with Cloudflare DNS. The site loads at the GitHub Pages URL above until that connection is published. After publish, that URL redirects to <https://digscripture.com>.
+
+Official contact: [support@digscripture.com](mailto:support@digscripture.com).
+
 This repository *is* the site: there is no separate build step, and Pages publishes `main` as-is. Site-file changes go live on merge. This README is documentation only and is not part of the Pages site.
 
 ## Data model
