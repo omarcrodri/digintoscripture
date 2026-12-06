@@ -405,10 +405,65 @@ function formatDigHalt(p){
   return h.summary ? `<p>${esc(h.summary)}</p>` : '';
 }
 
+function attractionMentionRe(){
+  return /Creation Museum|Ark Encounter/i;
+}
+function stripAttractionMentions(s){
+  if(s == null) return '';
+  const text = String(s);
+  if(!attractionMentionRe().test(text)) return text;
+  if(/[.!?]/.test(text)){
+    return text.split(/(?<=[.!?])\s+|\n+/).filter(function(sent){
+      return sent && !attractionMentionRe().test(sent);
+    }).join(' ').replace(/[ \t]{2,}/g, ' ').trim();
+  }
+  return text.replace(/Creation Museum|Ark Encounter/gi, '')
+    .replace(/\s*·\s*(·\s*)+/g, ' · ')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+function scrubAttractionDrawer(root){
+  if(!root || typeof document === 'undefined' || !root.querySelectorAll) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(!n.nodeValue || !attractionMentionRe().test(n.nodeValue)) return;
+    const next = stripAttractionMentions(n.nodeValue);
+    if(next !== n.nodeValue) n.nodeValue = next;
+  });
+  ['aria-label','title','alt','data-apa'].forEach(function(attr){
+    root.querySelectorAll('[' + attr + ']').forEach(function(el){
+      const cur = el.getAttribute(attr);
+      if(!cur || !attractionMentionRe().test(cur)) return;
+      const next = stripAttractionMentions(cur);
+      if(next) el.setAttribute(attr, next);
+      else el.removeAttribute(attr);
+    });
+  });
+  root.querySelectorAll('.story-sec').forEach(function(sec){
+    const text = (sec.textContent || '').replace(/\s+/g, ' ').trim();
+    const h = sec.querySelector('h3');
+    const hText = h ? (h.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    if(!text || text === hText) sec.remove();
+  });
+  root.querySelectorAll('p,li').forEach(function(el){
+    if(!el.textContent.trim() && !el.querySelector('a,img,iframe,button')) el.remove();
+  });
+}
+window.attractionMentionRe = attractionMentionRe;
+window.stripAttractionMentions = stripAttractionMentions;
+window.scrubAttractionDrawer = scrubAttractionDrawer;
+
 function formatCreationMinistry(p){
   const cm = p.creation_ministry || null;
   if(!cm) return '';
   const esc = (s) => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const cleanLinks = (arr) => (arr || []).filter(x => {
+    if(!x) return false;
+    return !attractionMentionRe().test([x.title, x.summary, x.url, x.kind].join(' '));
+  });
   const linkList = (arr, label) => {
     if(!arr || !arr.length) return '';
     const items = arr.map(x => {
@@ -419,14 +474,13 @@ function formatCreationMinistry(p){
     }).join('');
     return `<p><b>${label}:</b></p><ul>${items}</ul>`;
   };
-  const cov = cm.coverage ? `<p class="muted">Coverage tag: ${esc(cm.coverage)} (ministry view — not dig consensus).</p>` : '';
-  const blurb = cm.blurb || cm.panel_blurb || '';
+  const covRaw = stripAttractionMentions(cm.coverage || '');
+  const cov = covRaw ? `<p class="muted">Coverage tag: ${esc(covRaw)} (ministry view — not dig consensus).</p>` : '';
+  const blurb = stripAttractionMentions(cm.blurb || cm.panel_blurb || '');
   const body = (
     (blurb ? `<p>${esc(blurb)}</p>` : '') +
     cov +
-    linkList(cm.aig, 'Answers in Genesis') +
-    linkList(cm.creation_museum, 'Creation Museum (Petersburg, KY)') +
-    linkList(cm.ark_encounter, 'Ark Encounter (Williamstown, KY)')
+    linkList(cleanLinks(cm.aig), 'Answers in Genesis')
   );
   return body.trim() ? body : '';
 }
@@ -478,7 +532,7 @@ function storySections(parts){
     sec('3. Source material / finds', parts.findsHtml || para(parts.finds)) + /* bg E4 */
     sec('4. Extra-biblical (non-canonical only)', extraBiblicalSectionHtml(parts.authors)) +
     sec('5. Present site (build / destruction)', para(parts.present)) +
-    sec('6. Creation ministries (AiG · Creation Museum · Ark Encounter)', parts.creationMinistry || formatCreationMinistry(p)) +
+    sec('6. Creation ministries (Answers in Genesis)', parts.creationMinistry || formatCreationMinistry(p)) +
     sec('7. Official website', owBlock) +
     sec('8. Site authority / contact', parts.authority || formatSiteAuthority(p)) +
     sec('9. Dig halt / suspension', parts.digHalt === false ? '' : (parts.digHalt || formatDigHalt(p))) /* bg E2 */

@@ -63,6 +63,7 @@
       body.appendChild(blk);
     }
     apply(body); /* bh2: no inline verse text */
+    try { scrubAttractionDrawer(body); } catch(e) {}
   }
   let HID=[]; fetch('./data/hidden-claims.json').then(r=>r.ok?r.json():{texts:[]}).then(d=>{HID=d.texts||[]; scrub(document.body);}).catch(()=>{});
   function scrub(root){

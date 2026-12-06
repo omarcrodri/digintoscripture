@@ -22,7 +22,7 @@ body:
 
         Verse references in the UI are labeled Bible (LSB). This repo does not store Legacy Standard Bible text. Drawer text must not mention the Creation Museum or the Ark Encounter.
 
-        Content rules are also being documented in `CONTRIBUTING.md` (issue #3 / pull request #14), which may not be on `main` yet.
+        Content rules are documented in [`CONTRIBUTING.md`](https://github.com/omarcrodri/digintoscripture/blob/main/CONTRIBUTING.md).
 
   - type: input
     id: pin_id

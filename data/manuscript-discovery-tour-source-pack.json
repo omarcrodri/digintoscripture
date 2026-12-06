@@ -1,0 +1,347 @@
+{
+  "id": "manuscript-discovery-tour-source-pack",
+  "issue": 22,
+  "parent_issue": 8,
+  "read_on": "2026-12-04",
+  "product": "Manuscript Discovery Tour source pack. Five approved stops only.",
+  "wiring": {
+    "loaded_by_index_html": false,
+    "in_sw_precache": false,
+    "registered_in_discover_paths": false,
+    "edits_pin_drawers": false,
+    "note": "Source pack for #23, #24, and #25. This issue does not add a path, timeline, badge, or pin text."
+  },
+  "rules": {
+    "stop_list": "Exactly five stops, in the order Marcial approved on #8: Dead Sea Scrolls, Codex Sinaiticus, Codex Vaticanus, Aleppo Codex, Leningrad Codex. Do not add an “etc.” stop.",
+    "timeline": "A later timeline may plot only objects in timeline_dates whose use_on_timeline is true, using label as written. Do not round, average, or add a year. Dates in not_for_timeline are refused.",
+    "claim_shape": "Stop fields caveats and solidity match discover-paths.json. Claim fields tier and source match claims-index.json. Tiers used here are scholarship and contested. Solidity is strong, mixed, or weak. Ids beginning MDT- are pack ids, not claims-index C-ids.",
+    "citations": "Each citation is a public page of the holding museum, library, or archive, or a clearly public-domain catalog of that library. Wikipedia is not used. A work that is neither public domain nor posted by the custodian is not used.",
+    "exhibit_ban": "No proprietary exhibit language from the Ark Encounter or the Creation Museum, and no paraphrase of that language.",
+    "yahweh_lsb": "When #23 writes narration, the divine name is Yahweh, untranslated. On-screen Scripture references are LSB references only. This repository does not store Legacy Standard Bible text. This pack does not choose highlight verses.",
+    "visitor_rules": "This pack adds no visitor rules. Existing pin rules stay in visitor-rules.json.",
+    "hidden_claims": "Do not copy any sentence from this pack into data/hidden-claims.json, and do not take user-visible wording from that file."
+  },
+  "suggested_path_id_for_issue_23": {
+    "id": "discover-manuscript-witnesses",
+    "status": "suggestion only. Not registered in discover-paths.json."
+  },
+  "stops": [
+    {
+      "order": 1,
+      "id": "dead-sea-scrolls",
+      "manuscript": "Dead Sea Scrolls",
+      "holding": "Israel Antiquities Authority (Leon Levy Dead Sea Scrolls Digital Library) and the Israel Museum, Shrine of the Book, for the first seven scrolls.",
+      "solidity": "mixed",
+      "sourcing": "mixed",
+      "sourcing_note": "The 1947–1956 find window and the Qumran copy range are stated by both the Israel Antiquities Authority and the Israel Museum. The shepherd story is told by the Authority as “as the story goes,” and the two museums do not agree on whether Nehemiah is among the Qumran biblical books.",
+      "caveats": "Qumran cave copies are dated by the Authority from the third century BCE to the first century CE, before 70 CE. The same Authority uses “Dead Sea Scrolls” more widely for other Judean Desert sites, and those sites run from the eighth century BCE to the 11th century CE. Do not put that wider span on the Qumran point. The first-cave story is a claim the Authority attributes to Jum'a and Muhammed ed-Dib, introduced as “as the story goes.” The Authority’s biblical count excepts Esther. The Israel Museum excepts Nehemiah and Esther. Do not smooth that difference. The Wall Street Journal advertisement quoted on the Authority’s page (“at least 200 BC”) is an ad, not the Authority’s date.",
+      "scripture_coverage": "Authority: partial or complete copies of every book now in the Hebrew Bible except Esther, among about 230 biblical manuscripts, plus other religious writings. Israel Museum: all books of the Hebrew Bible except Nehemiah and Esther, among some two hundred biblical copies. Both name a complete Isaiah scroll. No verse text and no chosen highlight verse.",
+      "timeline_label": "Qumran copies: 3rd century BCE–1st century CE, before 70 CE. First finds: 1947. Further cave finds through 1956.",
+      "timeline_dates": [
+        {
+          "use_on_timeline": true,
+          "kind": "manuscript_date",
+          "label": "3rd century BCE–1st century CE, before 70 CE",
+          "scope": "Qumran caves, not the wider Judean Desert sites"
+        },
+        {
+          "use_on_timeline": true,
+          "kind": "discovery",
+          "label": "1947",
+          "scope": "First finds, stated by the Authority and the Israel Museum"
+        },
+        {
+          "use_on_timeline": true,
+          "kind": "discovery",
+          "label": "through 1956",
+          "scope": "Further cave finds. Israel Museum: discovered between 1947 and 1956. Authority: De Vaux and Harding surveyed 1949–1956, after the 1947 find."
+        }
+      ],
+      "not_for_timeline": [
+        "at least 200 BC (Wall Street Journal advertisement, June 1, 1954, quoted by the Authority)",
+        "around 100 BCE (Israel Museum: a scholarly estimate for the Great Isaiah Scroll only)",
+        "one thousand years older / more than 2,000 years unread (Sukenik’s diary, quoted by the Authority)",
+        "approximately two thousand years old (Israel Museum’s round comparison)",
+        "8th century BCE–11th century CE (Authority’s range for Dead Sea Scrolls found outside the Qumran caves)"
+      ],
+      "claims": [
+        {
+          "id": "MDT-DSS-01",
+          "field": "manuscript_date",
+          "text": "Qumran Cave scrolls date from the third century BCE to the first century CE, before the destruction of the Second Temple in 70 CE.",
+          "tier": "scholarship",
+          "source": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/introduction",
+          "source_title": "Introduction",
+          "issuer": "Israel Antiquities Authority, Leon Levy Dead Sea Scrolls Digital Library"
+        },
+        {
+          "id": "MDT-DSS-02",
+          "field": "discovery",
+          "text": "A young Bedouin shepherd revealed the scrolls in 1947. The Authority tells the cave story as “as the story goes,” and names Jum'a and Muhammed ed-Dib as claimants of the first find. In 1948 John C. Trever photographed the first three St. Mark’s Monastery works, and Eleazar Lipa Sukenik acquired three scrolls. Further finds came from ten other caves. Roland de Vaux and Gerald Lankester Harding led the survey from 1949 to 1956.",
+          "tier": "scholarship",
+          "source": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/discovery-and-publication",
+          "source_title": "Discovery and Publication",
+          "issuer": "Israel Antiquities Authority, Leon Levy Dead Sea Scrolls Digital Library"
+        },
+        {
+          "id": "MDT-DSS-03",
+          "field": "discovery",
+          "text": "The Israel Museum dates the finds to 1947–1956, in eleven caves near Khirbet Qumran, and dates the scrolls from the third century BCE to the first century CE.",
+          "tier": "scholarship",
+          "source": "https://www.imj.org.il/en/node/165",
+          "source_title": "The Dead Sea Scrolls",
+          "issuer": "The Israel Museum, Jerusalem"
+        },
+        {
+          "id": "MDT-DSS-04",
+          "field": "biblical_books",
+          "text": "The Authority says the Qumran biblical manuscripts include every book of the Hebrew Bible except Esther. The Israel Museum says all of those books except Nehemiah and Esther. Both are reported. Neither is corrected into the other.",
+          "tier": "contested",
+          "source": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/introduction",
+          "source_title": "Introduction; compared with the Israel Museum page The Dead Sea Scrolls",
+          "issuer": "Israel Antiquities Authority; The Israel Museum, Jerusalem",
+          "also_source": "https://www.imj.org.il/en/node/165"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "id": "codex-sinaiticus",
+      "manuscript": "Codex Sinaiticus",
+      "holding": "British Library (347 leaves); Leipzig University Library (43 leaves); National Library of Russia (parts of six leaves); St. Catherine’s Monastery, Sinai (further leaves, at least eighteen whole or fragmentary).",
+      "solidity": "mixed",
+      "sourcing": "mixed",
+      "sourcing_note": "The date and the modern history used here are the agreed pages of the four holding institutions on codexsinaiticus.org. On 2026-12-04 the live host did not respond. The wording was read from Internet Archive copies of those same pages. The institutions say the history from 1844 onward is not fully known.",
+      "caveats": "The date is palaeographical: generally the fourth century, sometimes the middle of that century. It is not a colophon year. Do not replace it with 330–350. The institutions’ agreed history says events from 1844 to the present are not fully known and have been told in conflicting ways. The 1844 transfer of 43 leaves and the 4 February 1859 sighting of 347 leaves rest on Tischendorf’s own account. A 1761 journal note by Vitaliano Donati may describe this codex; the institutions say “may be identifiable,” so 1761 is not a timeline point.",
+      "scripture_coverage": "The four institutions describe a Greek Christian Bible with the oldest complete copy of the New Testament. Their book list also includes books beyond the Hebrew Bible and the New Testament, including Barnabas and the Shepherd of Hermas. No verse text and no chosen highlight verse.",
+      "timeline_label": "Fourth century, sometimes the middle of that century (palaeography). Shown to Tischendorf in 1844 (24 May–1 June, on his account). Main portion examined in 1859.",
+      "timeline_dates": [
+        {
+          "use_on_timeline": true,
+          "kind": "manuscript_date",
+          "label": "Fourth century, sometimes the middle of that century",
+          "scope": "Palaeography, as the four holding institutions state it"
+        },
+        {
+          "use_on_timeline": true,
+          "kind": "modern_notice",
+          "label": "1844, sometime between 24 May and 1 June",
+          "scope": "Monks showed Tischendorf 129 Old Testament leaves. His account says he then received 43. The institutions say no other record of that receipt has been identified."
+        },
+        {
+          "use_on_timeline": true,
+          "kind": "modern_notice",
+          "label": "1859, 4 February, on Tischendorf’s account",
+          "scope": "He first saw the 347 leaves. The agreed history also records the September 1859 loan receipt and the November 1869 donation act."
+        }
+      ],
+      "not_for_timeline": [
+        "330–350 (not stated on the four institutions’ date page; not used)",
+        "1761 (Donati’s journal “may be identifiable” as this codex)",
+        "well over 1600 years ago (relative phrase on the project home page)"
+      ],
+      "verified_copies": [
+        {
+          "canonical_url": "https://codexsinaiticus.org/en/codex/date.aspx",
+          "read_at": "https://web.archive.org/web/20161216055336/http://codexsinaiticus.org/en/codex/date.aspx"
+        },
+        {
+          "canonical_url": "https://codexsinaiticus.org/en/codex/history.aspx",
+          "read_at": "https://web.archive.org/web/20201123072453/https://codexsinaiticus.org/en/codex/history.aspx"
+        }
+      ],
+      "claims": [
+        {
+          "id": "MDT-SIN-01",
+          "field": "manuscript_date",
+          "text": "Codex Sinaiticus is generally dated to the fourth century, and sometimes more precisely to the middle of that century, on palaeographical analysis.",
+          "tier": "scholarship",
+          "source": "https://codexsinaiticus.org/en/codex/date.aspx",
+          "source_title": "Date",
+          "issuer": "Codex Sinaiticus Project: British Library, Leipzig University Library, National Library of Russia, and St. Catherine’s Monastery"
+        },
+        {
+          "id": "MDT-SIN-02",
+          "field": "modern_history",
+          "text": "The four holding institutions’ agreed synopsis dates the modern notice to 1844 (24 May–1 June) and Tischendorf’s sighting of 347 leaves to 4 February 1859, and says the history from 1844 is not fully known. Leaf counts in that synopsis: 347 at the British Library, 43 at Leipzig, parts of six leaves at the National Library of Russia, and further portions at Sinai, including at least eighteen leaves or fragments noted after 26 May 1975.",
+          "tier": "scholarship",
+          "source": "https://codexsinaiticus.org/en/codex/history.aspx",
+          "source_title": "History of Codex Sinaiticus",
+          "issuer": "British Library, Leipzig University Library, National Library of Russia, and St. Catherine’s Monastery"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "id": "codex-vaticanus",
+      "manuscript": "Codex Vaticanus",
+      "shelfmark": "Vat.gr.1209",
+      "holding": "Vatican Apostolic Library",
+      "solidity": "mixed",
+      "sourcing": "weak",
+      "sourcing_note": "Weak on discovery. The Vatican Library catalog dates the manuscript “sec. IV” and lists Greek biblical books. It does not state a discovery year, a copy year inside the fourth century, or when the manuscript entered the library. No such year is supplied from another book.",
+      "caveats": "Use “4th century” because the catalog line is “sec. IV.” Do not add 1475, 1455, or a nineteenth-century publication year. The catalog page lists many later studies; those titles are not used as sources. The Sinaiticus partners, who do not hold this manuscript, call it a nearly complete Christian Bible of similarly early date, kept in the Vatican Library. That sentence supports the identification. It is not the Vatican’s catalog date.",
+      "scripture_coverage": "The catalog contents list is a Greek Bible opening with Genesis and including the four Gospels, Acts, epistles, and Revelation, along with books such as Wisdom, Sirach, Judith, Tobit, and Baruch. This pack does not call the manuscript complete or incomplete beyond that list. No verse text and no chosen highlight verse.",
+      "timeline_label": "4th century (Vatican Library catalog: sec. IV). No discovery year on the catalog page.",
+      "timeline_dates": [
+        {
+          "use_on_timeline": true,
+          "kind": "manuscript_date",
+          "label": "4th century (sec. IV)",
+          "scope": "Vatican Library catalog date line for Vat.gr.1209. Not a narrower year."
+        }
+      ],
+      "not_for_timeline": [
+        "Any discovery year, including a fifteenth-century inventory year or a nineteenth-century edition year",
+        "Middle of the fourth century (said by the Sinaiticus partners about Sinaiticus, and only “similarly early” about Vaticanus)"
+      ],
+      "claims": [
+        {
+          "id": "MDT-VAT-01",
+          "field": "manuscript_date",
+          "text": "The Vatican Library’s digital catalog dates manuscript Vat.gr.1209 “sec. IV” and lists it as a Greek Bible.",
+          "tier": "scholarship",
+          "source": "https://digi.vatlib.it/mss/detail/Vat.gr.1209",
+          "source_title": "Manuscript — Vat.gr.1209",
+          "issuer": "Vatican Apostolic Library, DigiVatLib"
+        },
+        {
+          "id": "MDT-VAT-02",
+          "field": "identification",
+          "text": "The Sinaiticus partners name Codex Vaticanus, kept in the Vatican Library in Rome, as the other nearly complete Christian Bible of a similarly early date.",
+          "tier": "scholarship",
+          "source": "https://codexsinaiticus.org/en/codex/date.aspx",
+          "source_title": "Date",
+          "issuer": "Codex Sinaiticus Project (not the holder of Vaticanus)"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "id": "aleppo-codex",
+      "manuscript": "Aleppo Codex",
+      "also_called": "Keter Aram Tzova",
+      "holding": "Ben-Zvi Institute, Jerusalem; displayed at the Shrine of the Book, the Israel Museum. The Ben-Zvi Institute’s public database page says the Codex is kept at the Shrine of the Book.",
+      "solidity": "mixed",
+      "sourcing": "mixed",
+      "sourcing_note": "Both custodians place the writing in the early tenth century and the modern recovery in 1947 and 1958. “About 930” is their approximation. Neither public page used here quotes a colophon year of 930. Leaf counts are not the same on the two pages.",
+      "caveats": "Do not print 930 as an exact year. The Israel Museum says the beginning of the tenth century. The Ben-Zvi Institute says “930 approximately” and, on its public codex homepage, “about 930 CE.” The museum says the colophon, as copied by Umberto Cassuto in Aleppo in 1943, names the scribe Solomon ben Buya‘a and says Aaron ben Asher added vocalization, cantillation, and Masoretic notes. That colophon summary does not include a year. The Ben-Zvi page’s opening calls the manuscript “parchment scrolls” and “complete”; the same page then says about a third is missing, and the museum describes a codex. Do not call the surviving leaves a scroll, and do not call today’s manuscript complete. Do not merge the leaf counts: Ben-Zvi says 294 pages arrived, of probably 487; the museum says 295 survive of 480–490.",
+      "scripture_coverage": "The colophon summary says the manuscript comprised all twenty-four books. What reached Jerusalem is incomplete. The museum says the beginning, the end, and some middle leaves are missing. Ben-Zvi says most of the Pentateuch is gone except a few pages of Genesis and the last chapters of Deuteronomy, and that parts of the Song of Songs, Ecclesiastes, Lamentations, Esther, Daniel, Ezra, and Nehemiah are missing. No verse text and no chosen highlight verse.",
+      "timeline_label": "Beginning of the 10th century CE (Ben-Zvi Institute: about 930). Damaged in Aleppo in 1947. Brought to Jerusalem in 1958.",
+      "timeline_dates": [
+        {
+          "use_on_timeline": true,
+          "kind": "manuscript_date",
+          "label": "Beginning of the 10th century CE (about 930)",
+          "scope": "Museum: beginning of the 10th century. Ben-Zvi: 930 approximately / about 930 CE. Approximate, not a quoted colophon year."
+        },
+        {
+          "use_on_timeline": true,
+          "kind": "damage",
+          "label": "1947",
+          "scope": "Both custodians. The museum gives 1 December 1947."
+        },
+        {
+          "use_on_timeline": true,
+          "kind": "recovery",
+          "label": "1958",
+          "scope": "Brought to Jerusalem. Ben-Zvi: via Turkey, to President Izhak Ben-Zvi. Museum: to Jerusalem, then the Ben-Zvi Institute."
+        }
+      ],
+      "not_for_timeline": [
+        "930 as a bare year with no “about”",
+        "A single leaf count that averages 294 and 295, or 487 and 480–490",
+        "1071 or 1099 as the certain removal from Jerusalem (the museum says either Seljuks in 1071 or Crusaders in 1099)"
+      ],
+      "claims": [
+        {
+          "id": "MDT-ALE-01",
+          "field": "manuscript_date",
+          "text": "The Israel Museum says the Aleppo Codex was written at the beginning of the tenth century CE. The colophon copied by Umberto Cassuto in 1943 names Solomon ben Buya‘a as scribe and Aaron ben Asher for the vocalization, cantillation, and Masoretic notes.",
+          "tier": "scholarship",
+          "source": "https://www.imj.org.il/en/node/165",
+          "source_title": "The Dead Sea Scrolls (section A Wandering Bible: The Aleppo Codex)",
+          "issuer": "The Israel Museum, Jerusalem"
+        },
+        {
+          "id": "MDT-ALE-02",
+          "field": "manuscript_date",
+          "text": "The Ben-Zvi Institute says the Aleppo Codex was set down in Tiberias in 930 approximately, and that Aharon Ben Asher produced it.",
+          "tier": "scholarship",
+          "source": "https://ybz.org.il/research-en/databases/the-aleppo-codex/",
+          "source_title": "The Aleppo Codex",
+          "issuer": "Yad Yitzhak Ben-Zvi, Jerusalem"
+        },
+        {
+          "id": "MDT-ALE-03",
+          "field": "manuscript_date",
+          "text": "The Ben-Zvi Institute’s public Aleppo Codex homepage says “the 10th century (about 930 CE)” and names Aharon Ben Asher. The leaf images sit behind a private preview and are not used.",
+          "tier": "scholarship",
+          "source": "https://www.aleppocodex.org/",
+          "source_title": "The Aleppo Codex",
+          "issuer": "Ben Zvi Institute, Jerusalem"
+        },
+        {
+          "id": "MDT-ALE-04",
+          "field": "recovery",
+          "text": "The museum dates the Aleppo synagogue attack to 1 December 1947, two days after a United Nations decision to establish the State of Israel. The page calls that decision a Security Council resolution. This pack uses the museum’s date and does not rename the UN body. The Codex was brought to Jerusalem in 1958. Ben-Zvi also dates the riots to 1947 and the arrival to 1958, via Turkey.",
+          "tier": "scholarship",
+          "source": "https://www.imj.org.il/en/node/165",
+          "source_title": "The Dead Sea Scrolls (section The Aleppo Codex Disappears)",
+          "issuer": "The Israel Museum, Jerusalem",
+          "also_source": "https://ybz.org.il/research-en/databases/the-aleppo-codex/"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "id": "leningrad-codex",
+      "manuscript": "Leningrad Codex",
+      "catalog_shelfmark": "B 19a",
+      "holding": "In 1875, the Imperial Public Library in St. Petersburg, the predecessor of the National Library of Russia. Catalogued there as Codex B 19a.",
+      "solidity": "mixed",
+      "sourcing": "weak",
+      "sourcing_note": "Weak on the name and on acquisition. The 1875 catalog never says “Leningrad Codex.” The Israel Museum, which does not hold it, says “the Leningrad Codex of 1009” while discussing the Aleppo Codex. This pack treats that museum phrase and catalog Codex B 19a as the same manuscript because both point to a complete Hebrew Bible whose preferred date is 1009. That equation is not one sentence on one custodian page. The catalog does not state when this codex was found or purchased. No scribe name, Crimea story, or modern shelfmark string is used.",
+      "caveats": "The catalog treats the 1009 colophon as genuine and says many other Firkovich colophons are not. The same colophon is dated in several eras. The catalog calls the Hijri date the most secure: Sivan of year 399, summer 1009. Creation year 4770 would be 1010. Seleucid 1319 would be 1008. Do not print 1008, 1009, or 1010 alone. “Wie Ben Ascher” in the entry is a pointing comparison, not a claim that Aaron ben Asher wrote this codex. The December 1856 sale offer in the introduction is footnoted to the manuscripts of the first part, not to an Odessa collection; B 19a is in the second part, so 1856 and 1859 are not dates for this codex.",
+      "scripture_coverage": "The catalog calls B 19a a complete Bible in the original language, the oldest securely dated one of that scope then in the library: 491 leaves, with pointing and Masorah, written and carefully corrected in Medinath Mizrajim (the catalog: probably Cairo). Its book order is not the later printed order: Chronicles stands before Psalms. No verse text and no chosen highlight verse.",
+      "timeline_label": "Colophon conversions in the 1875 library catalog: 1008, summer 1009, and 1010. The catalog calls summer 1009 the most secure.",
+      "timeline_dates": [
+        {
+          "use_on_timeline": true,
+          "kind": "manuscript_date",
+          "label": "1008, summer 1009, and 1010; summer 1009 preferred",
+          "scope": "One colophon, three conversions, as Harkavy and Strack print them. Not a single year."
+        }
+      ],
+      "not_for_timeline": [
+        "1008 alone",
+        "1009 alone",
+        "1010 alone",
+        "1838, 1840, 1856, 1859, or 1863 as a discovery or purchase year",
+        "A scribe’s name",
+        "The shelfmark string Evr. I B 19a (not in the 1875 entry used here)"
+      ],
+      "claims": [
+        {
+          "id": "MDT-LEN-01",
+          "field": "manuscript_date",
+          "text": "Harkavy and Strack’s 1875 catalog of Hebrew Bible manuscripts in the Imperial Public Library lists Codex B 19a as a complete Bible. They date its genuine colophon preferably to summer 1009 (Sivan, Hijri 399), and record the same colophon’s other conversions as 1010 (creation year 4770) and 1008 (Seleucid 1319).",
+          "tier": "scholarship",
+          "source": "https://archive.org/details/CatalogDerHebrischenBibelhandschriftenDerKaiserlichenffentlichen",
+          "source_title": "Catalog der hebräischen Bibelhandschriften der kaiserlichen Öffentlichen Bibliothek in St. Petersburg. Erster und zweiter Theil",
+          "issuer": "A. Harkavy and H. L. Strack, for the Imperial Public Library, St. Petersburg. St. Petersburg: C. Ricker; Leipzig: J. C. Hinrichs, 1875. Public-domain catalog, posted by the Internet Archive.",
+          "public_domain": true
+        },
+        {
+          "id": "MDT-LEN-02",
+          "field": "name",
+          "text": "The Israel Museum, in its Aleppo Codex account, mentions “the Leningrad Codex of 1009” as another well-known Masoretic manuscript. The museum does not give a shelfmark.",
+          "tier": "scholarship",
+          "source": "https://www.imj.org.il/en/node/165",
+          "source_title": "The Dead Sea Scrolls (section The Birth of the Aleppo Codex)",
+          "issuer": "The Israel Museum, Jerusalem"
+        }
+      ]
+    }
+  ]
+}

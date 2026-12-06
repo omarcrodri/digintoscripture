@@ -572,6 +572,8 @@ function digPhotoGalleryHtml(p){
     }
   }
   if(!matches.length) return '';
+  matches = matches.filter(g => !attractionMentionRe().test([g.gallery_cite, g.gallery_note, g.gallery_label].join(' ')));
+  if(!matches.length) return '';
   const esc = (s) => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   const blocks = matches.map(g => {
     if(!g.gallery_url) return '';
@@ -935,20 +937,21 @@ function showCreatureFindStory(p, geom){
   const tagLabel = 'Creature find' + (p.subtype ? ' · ' + (SUB[p.subtype] || String(p.subtype).replace(/_/g,' ')) : '');
   const tagStyle = 'background:#1a2e05;border-color:#84cc16;color:#f7fee7';
   const cm = p.cm_ae_evidence || {};
-  // CM/AE evidence lead (creation ministries section body)
+  // Attraction names are omitted from the drawer; find facts stay.
   let cmBody = '';
-  if(cm.drawer_line_1){
+  const line1 = stripAttractionMentions(cm.drawer_line_1 || '');
+  if(line1){
     const cites = [];
-    if(cm.cite_url) cites.push(link(cm.cite_url, 'source'));
-    (cm.cite_urls_more || []).forEach((u, i) => cites.push(link(u, 'more ' + (i+1))));
+    if(cm.cite_url && !attractionMentionRe().test(cm.cite_url)) cites.push(link(cm.cite_url, 'source'));
+    (cm.cite_urls_more || []).forEach((u, i) => { if(!attractionMentionRe().test(u)) cites.push(link(u, 'more ' + (i+1))); });
     const citeBit = cites.length ? ` <span class="muted">(${cites.join(' · ')}; young-earth creation ministry)</span>` : '';
-    const note = cm.note ? `<p class="muted">${esc(cm.note)}</p>` : '';
-    let talk = '';
-    if(p.cm_ae_related_talk && p.cm_ae_related_talk.title){
-      const t = p.cm_ae_related_talk;
-      talk = `<p class="muted">Related talk (not an exhibit): ${link(t.url, t.title)} — young-earth creation ministry</p>`;
-    }
-    cmBody = `<p><b>${esc(cm.drawer_line_1)}</b>${citeBit}</p>${note}${talk}`;
+    cmBody = `<p><b>${esc(line1)}</b>${citeBit}</p>`;
+  }
+  const cmNote = stripAttractionMentions(cm.note || '');
+  if(cmNote) cmBody += `<p class="muted">${esc(cmNote)}</p>`;
+  if(p.cm_ae_related_talk && p.cm_ae_related_talk.title && !attractionMentionRe().test([p.cm_ae_related_talk.title, p.cm_ae_related_talk.url].join(' '))){
+    const t = p.cm_ae_related_talk;
+    cmBody += `<p class="muted">Related talk (not an exhibit): ${link(t.url, t.title)} — young-earth creation ministry</p>`;
   }
   const srcItem = (s) => {
     if(!s) return '';
@@ -959,7 +962,10 @@ function showCreatureFindStory(p, geom){
     const note = s.note ? `<br><span class="muted">${esc(s.note)}</span>` : '';
     return `<li>${head}${title}${lab}${disc}${note}</li>`;
   };
-  const occ = (p.other_christian_coverage || []).map(srcItem).join('');
+  const occ = (p.other_christian_coverage || []).filter(s => {
+    if(!s) return false;
+    return !attractionMentionRe().test([s.source, s.title, s.note, s.disclosure, s.label_note, s.url].join(' '));
+  }).map(srcItem).join('');
   if(occ) cmBody += (cmBody ? '' : '') + `<p><b>Other Christian coverage</b></p><ul>${occ}</ul>`;
   // Find facts → Source material / finds
   const ff = p.find_facts || {};

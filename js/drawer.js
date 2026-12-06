@@ -100,6 +100,7 @@ function openStoryPanel(){
     if(btn) btn.onclick = closeStoryPanel;
   }
   scheduleStoryScrollReset();
+  try { scrubAttractionDrawer(body); } catch(e) {}
   try { refreshDirectionsStoryBtn(); } catch(e) {}
 }
 function closeStoryPanel(){

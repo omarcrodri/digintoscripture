@@ -1,0 +1,8 @@
+{
+  "name": "digintoscripture",
+  "private": true,
+  "description": "Local data-validation script for DigIntoScripture. Not used by the live GitHub Pages site.",
+  "scripts": {
+    "validate": "node scripts/validate-data.js"
+  }
+}

@@ -2,7 +2,13 @@
 
 DigIntoScripture is a static progressive web app that maps the places of the Bible and what archaeology has found there. Tap a pin to see the dig, the finds, how strong the evidence is (strong, mixed, or weak), and the Scripture it connects to. Travel and visitor notes include a reminder to check before you go.
 
-Live site (GitHub Pages, `main` branch root): <https://omarcrodri.github.io/digintoscripture/>
+Live site (GitHub Pages, `main` branch root): <https://digscripture.com>
+
+## Domain and contact
+
+The domain is `digscripture.com`. Hosting is GitHub Pages with Cloudflare DNS. The live site is <https://digscripture.com>. The previous GitHub Pages URL redirects to that domain.
+
+Official contact: [support@digscripture.com](mailto:support@digscripture.com).
 
 This repository *is* the site: there is no separate build step, and Pages publishes `main` as-is. Site-file changes go live on merge. This README is documentation only and is not part of the Pages site.
 
@@ -20,6 +26,8 @@ A service worker (`sw.js`) caches the app and, after the first visit, opened Bib
 ## LSB and the Divine Name (YHWH / Yahweh)
 
 Verse references in the UI are labeled **Bible (LSB)**. The in-app reader can display WEB or KJV from this repo. Choosing LSB, or following an LSB link, goes to [read.lsbible.org](https://read.lsbible.org/) only; no LSB text is stored here.
+
+Pin lists labeled **Bible (LSB)** are reference links only and do not come from `bible/kjv-s/` (that folder is Strong’s-tagged KJV for the reader). Details: [`bible/kjv-s/README.md`](./bible/kjv-s/README.md).
 
 Where a pin has a Divine Name display row, this footnote appears under the LSB verse list:
 
