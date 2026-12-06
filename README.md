@@ -15,7 +15,7 @@ This repository *is* the site: there is no separate build step, and Pages publis
 ## Data model
 
 - **Layers** — GeoJSON at the repo root (for example `ot-digs.geojson`, `nt-digs.geojson`). On first open, only Old Testament and New Testament digs are on; other layers are opt-in from Layers.
-- **Claims** — [`claims-index.json`](./claims-index.json) holds claims for the built-in layers (the inlined copies in `index.html` omit them) and is merged onto pins by id. Each claim has an id (`C…`), a field, text, a tier (for example scholarship, interpretive, or contested), and usually a source. Pin details group sources by tier. Untraceable claims stay hidden until a named source is added; see also [`data/hidden-claims.json`](./data/hidden-claims.json).
+- **Claims** — [`claims-index.json`](./claims-index.json) holds claims for the built-in layers (the inlined copies in `js/layer-data.js` omit them) and is merged onto pins by id. Each claim has an id (`C…`), a field, text, a tier (for example scholarship, interpretive, or contested), and usually a source. Pin details group sources by tier. Untraceable claims stay hidden until a named source is added; see also [`data/hidden-claims.json`](./data/hidden-claims.json).
 - **Visitor rules** — [`visitor-rules.json`](./visitor-rules.json) joins by `pin_id` + layer and appears under the travel advisory as “Visitor rules: …”.
 - **Divine Name** — [`tetragrammaton-display.json`](./tetragrammaton-display.json) joins the same way and places a footnote under the Bible (LSB) verse list.
 - **Reader text** — public-domain WEB and KJV under [`bible/`](./bible/). `bible/kjv-s/` is Strong’s-tagged KJV, used when Strong’s is on. No Legacy Standard Bible text is stored in the app.

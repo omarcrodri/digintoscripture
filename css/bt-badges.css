@@ -1,0 +1,32 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+/* build 20261001-bt: Discover badges (shelf + badge moment) */
+#dis-badge-shelf{flex:0 0 auto;margin:0 0 10px;padding:8px 10px 10px;border:1px solid #334155;border-radius:10px;background:#0f172a}
+#dis-badge-shelf .bs-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
+#dis-badge-shelf h3{margin:0;font-size:.85rem;font-weight:800;color:#fbbf24}
+#dis-badge-shelf .bs-count{font-size:.74rem;color:#94a3b8;white-space:nowrap}
+#dis-badge-shelf .bs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;max-height:104px;overflow:hidden}
+#dis-badge-shelf.is-expanded .bs-grid{max-height:none}
+#dis-badge-shelf .bs-item{position:relative;display:flex;justify-content:center}
+#dis-badge-shelf .bs-badge{appearance:none;position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;line-height:0}
+#dis-badge-shelf .bs-badge img{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block}
+#dis-badge-shelf .bs-badge.is-earned img{box-shadow:none} /* bv: art has its own rim */
+#dis-badge-shelf .bs-badge.is-earned:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}
+#dis-badge-shelf .bs-badge.is-locked{cursor:default}
+#dis-badge-shelf .bs-badge.is-locked img{filter:grayscale(1);opacity:.38}
+#dis-badge-shelf .bs-lock{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#1e293b;border:1px solid #475569;display:flex;align-items:center;justify-content:center}
+#dis-badge-shelf .bs-lock svg{width:10px;height:10px;fill:#94a3b8}
+#dis-badge-shelf .bs-more{appearance:none;margin:8px 0 0;padding:4px 10px;min-height:32px;border:1px solid #475569;border-radius:8px;background:#1e293b;color:#e2e8f0;font-size:.74rem;cursor:pointer}
+#dis-badge-moment{position:fixed;inset:0;z-index:10200;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.72)}
+#dis-badge-moment[hidden]{display:none !important}
+#dis-badge-moment .bm-card{width:min(360px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:#0b1220;border:1px solid #fbbf24;border-radius:16px;padding:18px 16px 14px;text-align:center;color:#e2e8f0;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#dis-badge-moment .bm-media{margin:0 auto 12px;display:flex;justify-content:center}
+#dis-badge-moment .bm-media img{width:150px;height:150px;border-radius:50%;box-shadow:0 0 28px rgba(251,191,36,.30)} /* bv: glow only, no ring */
+#dis-badge-moment .bm-media video{width:100%;max-height:50vh;border-radius:12px;background:#000}
+#dis-badge-moment .bm-kicker{margin:0 0 4px;font-size:1.15rem;font-weight:800;color:#fbbf24}
+#dis-badge-moment .bm-title{margin:0 0 14px;font-size:.95rem;line-height:1.35;color:#f1f5f9}
+#dis-badge-moment .bm-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#dis-badge-moment .bm-actions button{appearance:none;min-height:44px;min-width:44px;padding:8px 14px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#f1f5f9;font-weight:700;cursor:pointer}
+#dis-badge-moment .bm-actions button.primary{background:#0369a1;border-color:#0284c7}
+#dis-badge-moment .bm-actions button[hidden]{display:none}
+html.bi-light #dis-badge-shelf{background:var(--dis-surf2,#f1f5f9);border-color:#cbd5e1}
+html.bi-light #dis-badge-shelf h3{color:#8A5A00}

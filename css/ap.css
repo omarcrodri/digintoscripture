@@ -1,0 +1,13 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+
+.ap-tabs{display:flex;gap:6px;margin:0 0 8px}
+.ap-tabs button{flex:1;padding:8px 6px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#cbd5e1;font-weight:600}
+.ap-tabs button[aria-selected="true"]{background:#1e3a5f;color:#e0f2fe;border-color:#38bdf8}
+details.ap-cat{border:1px solid #1e293b;border-radius:10px;margin:6px 0;background:#0b1220}
+details.ap-cat>summary{cursor:pointer;padding:8px 10px;font-weight:700;color:#e2e8f0;font-size:.85rem}
+details.ap-cat>.layer-chips{padding:0 8px 8px}
+.ap-bm{display:flex;flex-direction:column;gap:6px}
+.ap-bm label{display:flex;gap:8px;align-items:flex-start;color:#cbd5e1;font-size:.85rem}
+.ap-bm .muted{font-size:.72rem}
+.ap-bm h3{font-size:.8rem;margin:8px 0 2px;color:#94a3b8;text-transform:uppercase}
+.sx-era{font-size:.8rem;color:#cbd5e1;margin:4px 0 0}

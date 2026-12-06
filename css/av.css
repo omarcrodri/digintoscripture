@@ -1,0 +1,18 @@
+/* Split from index.html (issue #6). Structure only; behavior unchanged. */
+
+.gr-tier-row{margin:8px 0 4px;display:flex;flex-direction:column;gap:4px}
+.gr-tier-row select{font-size:13px;padding:4px 6px;border-radius:6px;background:#1e293b;color:#e2e8f0;border:1px solid #475569}
+.gr-warn{margin:0 0 8px;padding:6px 8px;border-radius:8px;background:#451a03;color:#fde68a;font-size:12.5px;border:1px solid #b45309}
+.gr-meta{font-size:11.5px;color:#94a3b8;margin:4px 0}
+.gr-privacy{font-size:12px;color:#fcd34d;margin:4px 0}
+.gr-claims{margin:8px 0}
+.gr-why{display:block;margin:2px 0 4px;font-size:.85em;opacity:.85}
+.gr-claim{font-size:13px;margin:4px 0;line-height:1.4}
+.gr-badge{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:999px;margin-right:6px;border:1px solid #475569;color:#cbd5e1}
+.gr-badge.t-tanakh{border-color:#38bdf8;color:#7dd3fc}.gr-badge.t-oral{border-color:#a78bfa;color:#c4b5fd}.gr-badge.t-nt{border-color:#34d399;color:#6ee7b7}.gr-badge.t-scholarship{border-color:#94a3b8}.gr-badge.t-interpretive{border-color:#f472b6;color:#f9a8d4}.gr-badge.t-contested{border-color:#f59e0b;color:#fcd34d}
+.gr-contested{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.gr-ccard{border:1px solid #475569;border-radius:8px;padding:6px 8px;font-size:12.5px;background:#0f172a}
+.gr-ccard .gr-clabel{font-weight:700;font-size:12px;margin-bottom:2px}.gr-ccard .gr-csrc{font-size:11px;color:#94a3b8;margin-top:4px}
+.verses-kjv{margin:4px 0 2px;font-size:.8rem;color:#e2e8f0;line-height:1.45}
+.verses-kjv .kv-ref{font-weight:700}.verses-kjv .kv-more{color:#94a3b8;font-style:italic}
+[data-gr-hidden]{display:none!important}
